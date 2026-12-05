@@ -1,442 +1,228 @@
-<!DOCTYPE html>
-<html lang="zh-TW" class="scroll-smooth">
-
+<!doctype html>
+<html lang="zh-TW" data-type="service" data-radius="soft" data-buttons="tonal" data-motion>
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-lang-key="pageTitle"></title>
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link
-        href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@400;500;600;700&family=Manrope:wght@300;400;500;700&display=swap"
-        rel="stylesheet">
-    <link rel="stylesheet" href="./assets/css/style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>呂嘉洋 Max Lu：雲端 AI 與數據工程師的履歷</title>
+<meta name="description" content="呂嘉洋在 AWS 與 GCP 上設計數據與生成式 AI 架構，持有 10 張雲端證照，這裡是他的專案、經歷與聯絡方式。">
+<meta property="og:type" content="website">
+<meta property="og:title" content="呂嘉洋 Max Lu：雲端 AI 與數據工程師的履歷">
+<meta property="og:description" content="AWS 與 GCP 上的數據與生成式 AI 架構，10 張雲端證照，3 個 AI 專案。">
+<meta property="og:image" content="share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta name="theme-color" content="#f4f1ea">
+<link rel="canonical" href="https://maxlu2002.github.io/Resume_Chia-Yang-Lu/">
+<meta name="site-kind" content="other">
+<meta name="page-type" content="service">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400..700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/system.css">
+<link rel="stylesheet" href="assets/ui/cards.css">
+<link rel="stylesheet" href="assets/motion/motion.css">
+<link rel="stylesheet" href="assets/backgrounds/backgrounds.css">
+<link rel="stylesheet" href="assets/layout/layout.css">
+<link rel="stylesheet" href="assets/icons/icon.css">
+<!-- keep this <style> after the links: layout.css resets --ly-scale.
+     Chinese glyphs fall to the system face (PingFang TC, Microsoft JhengHei, Noto Sans TC): a Chinese web font is about 1 MB. -->
+<style>
+:root {
+  --p-bg: #f4f1ea; --p-surface: #e9e4d9; --p-ink: #141a2b; --p-muted: #555c6e;
+  --p-accent: #1d3a72; --p-accent-ink: #f4f1ea; --p-action: #1d3a72; --p-action-ink: #f4f1ea;
+  --p-inv-bg: #141a2b; --p-inv-surface: #212637; --p-inv-ink: #f4f1ea; --p-inv-muted: #96989c;
+  --p-inv-accent: #f4f1ea; --p-inv-accent-ink: #141a2b; --p-inv-action: #f4f1ea; --p-inv-action-ink: #141a2b;
+  --font-display: "Schibsted Grotesk", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --font-text: "Schibsted Grotesk", "PingFang TC", "Microsoft JhengHei", "Noto Sans TC", system-ui, sans-serif;
+  --display-weight: 400;
+  --display-tracking: -0.035em;
+  --display-tracking-xl: -0.042em;
+  --ly-scale: 0.98;
+}
+</style>
+<script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+<script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+<link rel="modulepreload" href="assets/moments/moments.js">
+<link rel="modulepreload" href="assets/moments/lib.js">
+<link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
+<link rel="stylesheet" href="assets/css/page.css">
 </head>
-
 <body>
-    <!-- Abstract architectural element in background -->
-    <div
-        class="fixed top-0 right-0 w-[40vw] h-screen bg-gradient-to-l from-[#0e1116] to-transparent z-[-1] pointer-events-none">
+<!-- type: service (site-kind other)
+     deal: hero split (film and photo dealt first: no film, and a 3:4 portrait cannot fill a full-bleed stage),
+           palette brand (the navy of the portrait's suit on a warm paper ground), type schibsted,
+           nav nav-split without a panel (one photograph only), close close-type (close-photo re-dealt: no second
+           photograph), footer footer-columns (footer-visit re-dealt: no door), rhythm space, buttons tonal, mark ring
+     moments: word-highlight in #about -->
+
+<header class="nav nav--split">
+  <div class="wrap nav__bar">
+    <a class="skip-link" href="#top" data-i18n="skip">跳到內容</a>
+    <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span><span data-i18n="name">呂嘉洋</span></a>
+    <nav class="nav__links" aria-label="主選單" data-i18n-attr="aria-label:navLabel">
+      <div class="nav__item"><a class="nav__link" href="#about" data-i18n="navAbout">關於</a></div>
+      <div class="nav__item"><a class="nav__link" href="#projects" data-i18n="navProjects">專案</a></div>
+      <div class="nav__item"><a class="nav__link" href="#experience" data-i18n="navExperience">經歷</a></div>
+      <div class="nav__item"><a class="nav__link" href="#certs" data-i18n="navCerts">證照</a></div>
+    </nav>
+    <div class="nav__actions">
+      <a class="nav__link" href="?lang=en" hreflang="en" lang="en" data-lang-switch>English</a>
+      <a class="btn btn--primary" href="https://www.linkedin.com/in/max-lu-192b942b0" target="_blank" rel="noopener" data-i18n="cta">在 LinkedIn 聯絡我</a>
     </div>
+    <button class="nav__toggle" type="button" aria-expanded="false" aria-label="選單" data-i18n-attr="aria-label:menu">
+      <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+</header>
 
-    <div
-        class="mx-auto min-h-screen max-w-[1600px] w-full px-5 sm:px-8 md:px-12 lg:px-16 xl:px-24 py-12 md:py-20 lg:py-0 transition-all duration-300">
-        <div class="flex flex-col lg:flex-row lg:justify-between gap-12 lg:gap-10 xl:gap-20">
-
-            <!-- Sticky Fixed Left Column -->
-            <header
-                class="lg:sticky lg:top-0 flex flex-col lg:max-h-screen lg:overflow-y-auto no-scrollbar w-full lg:w-[45%] xl:w-[40%] lg:justify-between py-8 lg:py-24 z-10">
-                <div>
-                    <div class="avatar-glow reveal delay-1 mb-8 lg:mb-10 w-fit">
-                        <img src="./assets/images/profile/head_sticker.jpg" alt="呂嘉洋"
-                            class="rounded-3xl h-auto w-48 sm:w-56 md:w-64 lg:w-72 max-w-full object-contain border-2 border-neutral-800 transition-all duration-700 bg-neutral-900/40">
-                    </div>
-
-                    <h1
-                        class="text-4xl sm:text-5xl lg:text-5xl xl:text-[4rem] font-bold text-white mb-2 leading-tight lg:leading-none reveal delay-2">
-                        <a href="/" data-lang-key="name"></a>
-                    </h1>
-
-                    <h2 class="text-xl lg:text-2xl mt-4 text-neutral-400 font-tech reveal delay-3">
-                        <span class="accent-glow font-semibold" data-lang-key="jobTitle"></span>
-                    </h2>
-
-                    <div class="flex flex-wrap gap-3 mt-8 reveal delay-4">
-                        <span class="tech-badge">AWS</span>
-                        <span class="tech-badge">GCP</span>
-                        <span class="tech-badge">PYTHON</span>
-                        <span class="tech-badge">TERRAFORM</span>
-                    </div>
-
-                    <div class="mt-10 reveal delay-5">
-                        <button id="lang-switcher" class="btn-tech">
-                            <span data-lang-key="switchLangBtn"></span>
-                        </button>
-                    </div>
-
-                    <nav class="nav hidden lg:block reveal delay-5" aria-label="In-page jump links">
-                        <ul class="mt-20 w-max space-y-4">
-                            <li><a class="nav-link" href="#about">
-                                    <div class="nav-indicator"></div><span class="nav-text"
-                                        data-lang-key="navAbout"></span>
-                                </a></li>
-                            <li><a class="nav-link" href="#experience">
-                                    <div class="nav-indicator"></div><span class="nav-text"
-                                        data-lang-key="navExperience"></span>
-                                </a></li>
-                            <li><a class="nav-link" href="#certifications">
-                                    <div class="nav-indicator"></div><span class="nav-text"
-                                        data-lang-key="navCerts"></span>
-                                </a></li>
-                            <li><a class="nav-link" href="#projects">
-                                    <div class="nav-indicator"></div><span class="nav-text"
-                                        data-lang-key="navProjects"></span>
-                                </a></li>
-                            <li><a class="nav-link" href="#education">
-                                    <div class="nav-indicator"></div><span class="nav-text"
-                                        data-lang-key="navEducation"></span>
-                                </a></li>
-                        </ul>
-                    </nav>
-                </div>
-
-                <ul class="mt-12 flex items-center gap-8 reveal delay-5" aria-label="Social media">
-                    <li><a class="social-link block" href="https://github.com/MaxLu2002?tab=repositories"
-                            target="_blank"><img src="./assets/images/social/github.png" alt="GitHub" class="h-8 w-8 invert"></a></li>
-                    <li><a class="social-link block" href="https://www.linkedin.com/in/max-lu-192b942b0"
-                            target="_blank"><img src="./assets/images/social/linkedin.png" alt="LinkedIn" class="h-8 w-8 invert"></a>
-                    </li>
-                    <li><a class="social-link block" href="https://medium.com/@chiayang.lu" target="_blank"><img
-                                src="./assets/images/social/medium.png" alt="Medium" class="h-8 w-8 invert"></a></li>
-                    <li><a class="social-link block" href="https://hackmd.io/@mvFZJ_qaT5KyaJsJBsLz4Q"
-                            target="_blank"><img src="./assets/images/social/HackMD.png" alt="HackMD" class="h-8 w-8 invert"></a></li>
-                </ul>
-            </header>
-
-            <!-- Scrollable Right Column -->
-            <main id="content" class="pt-12 lg:pt-24 w-full lg:w-[55%] xl:w-[60%] lg:py-24 relative z-10">
-
-                <!-- Section: About -->
-                <section id="about" class="mb-24 scroll-mt-24 reveal delay-2">
-                    <div
-                        class="sticky top-0 z-20 -mx-6 mb-8 bg-[#050505]/95 px-6 py-6 backdrop-blur-md lg:sr-only border-b border-[#333]">
-                        <h2 class="text-sm font-tech tracking-[0.2em] accent-glow" data-lang-key="aboutHeader"></h2>
-                    </div>
-                    <div class="tech-box">
-                        <div class="space-y-6 text-neutral-300 font-light">
-                            <p data-lang-key="aboutP1"></p>
-                            <p data-lang-key="aboutP2"></p>
-                            <p data-lang-key="aboutP3"></p>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Section: Experience -->
-                <section id="experience" class="mb-24 scroll-mt-24">
-                    <div
-                        class="sticky top-0 z-20 -mx-6 mb-8 bg-[#050505]/95 px-6 py-6 backdrop-blur-md lg:sr-only border-b border-[#333]">
-                        <h2 class="text-sm font-tech tracking-[0.2em] accent-glow" data-lang-key="experienceHeader">
-                        </h2>
-                    </div>
-
-                    <div class="space-y-12 relative border-l border-neutral-800 ml-3 lg:ml-0 pb-4">
-
-                        <!-- EXP 1 -->
-                        <div class="relative pl-8 reveal">
-                            <span
-                                class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-none bg-[#ff6b00] shadow-[0_0_8px_rgba(255,107,0,0.8)] rotate-45"></span>
-                            <header class="mb-3 text-[0.85rem] font-tech text-neutral-500 tracking-widest"
-                                data-lang-key="expDate1"></header>
-                            <div class="tech-box">
-                                <h3 class="text-2xl font-bold text-white mb-5 font-tech">
-                                    <span data-lang-key="expTitle1" class="accent-glow"></span>
-                                </h3>
-                                <ul class="list-none space-y-4">
-                                    <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-[#ff6b00]"
-                                        data-lang-key="expDesc1_1"></li>
-                                    <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-[#ff6b00]"
-                                        data-lang-key="expDesc1_2"></li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- EXP 2 -->
-                        <div class="relative pl-8 reveal">
-                            <span
-                                class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-none bg-neutral-600 rotate-45"></span>
-                            <header class="mb-3 text-[0.85rem] font-tech text-neutral-500 tracking-widest"
-                                data-lang-key="expDate2"></header>
-                            <div class="tech-box opacity-80 hover:opacity-100">
-                                <h3
-                                    class="text-2xl font-bold text-neutral-200 mb-5 font-tech transition-colors hover:text-white">
-                                    <span data-lang-key="expTitle2"></span>
-                                </h3>
-                                <ul class="list-none space-y-4">
-                                    <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-neutral-500"
-                                        data-lang-key="expDesc2_1"></li>
-                                    <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-neutral-500"
-                                        data-lang-key="expDesc2_2"></li>
-                                    <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-neutral-500"
-                                        data-lang-key="expDesc2_3"></li>
-                                </ul>
-                            </div>
-                        </div>
-
-                        <!-- EXP 3 -->
-                        <div class="relative pl-8 reveal">
-                            <span
-                                class="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-none bg-neutral-600 rotate-45"></span>
-                            <header class="mb-3 text-[0.85rem] font-tech text-neutral-500 tracking-widest"
-                                data-lang-key="expDate3"></header>
-                            <div class="tech-box opacity-80 hover:opacity-100">
-                                <h3
-                                    class="text-2xl font-bold text-neutral-200 mb-5 font-tech transition-colors hover:text-white">
-                                    <span data-lang-key="expTitle3"></span>
-                                </h3>
-                                <ul class="list-none space-y-4">
-                                    <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-neutral-500"
-                                        data-lang-key="expDesc3_1"></li>
-                                    <li class="relative pl-5 before:content-['▹'] before:absolute before:left-0 before:text-neutral-500"
-                                        data-lang-key="expDesc3_2"></li>
-                                </ul>
-                            </div>
-                        </div>
-
-                    </div>
-                </section>
-
-                <!-- Section: Certifications & Skills -->
-                <section id="certifications" class="mb-24 scroll-mt-24">
-                    <div
-                        class="sticky top-0 z-20 -mx-6 mb-8 bg-[#050505]/95 px-6 py-6 backdrop-blur-md lg:sr-only border-b border-[#333]">
-                        <h2 class="text-sm font-tech tracking-[0.2em] accent-glow" data-lang-key="certsHeader"></h2>
-                    </div>
-
-                    <!-- Pro Certs -->
-                    <div class="mb-16 reveal">
-                        <h3 class="text-2xl font-tech font-bold text-white mb-8 flex items-center gap-4">
-                            <span
-                                class="h-[2px] w-12 bg-gradient-to-r from-[#ff6b00] to-transparent inline-block"></span>
-                            <span data-lang-key="certsTitle1"></span>
-                        </h3>
-                        <div class="grid grid-cols-2 sm:grid-cols-3 gap-4">
-                            <!-- Cert Boxes -->
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/SAP.png" alt="AWS SAP"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certSAP"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/PDE.png" alt="GCP PDE"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certPDE"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/PMLE.png" alt="GCP PMLE"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certPMLE"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/MLS.png" alt="AWS MLS"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certMLS"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/SAA.png" alt="AWS SAA"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certSAA"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/DEA.png" alt="AWS DEA"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certDEA"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/MLA.png" alt="AWS MLA"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certMLA"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/CCP.png" alt="AWS CCP"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certCCP"></p>
-                            </div>
-                            <div class="tech-box p-6 flex flex-col items-center min-h-[160px] group">
-                                <img src="./assets/images/certs/AIF.png" alt="AWS AIF"
-                                    class="h-16 w-16 mb-5 transition-all duration-300">
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certAIF"></p>
-                            </div>
-                            <div
-                                class="tech-box p-6 flex flex-col items-center justify-center min-h-[160px] group bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI4IiBoZWlnaHQ9IjgiPgo8cmVjdCB3aWR0aD0iOCIgaGVpZ2h0PSI4IiBmaWxsPSIjMWExYTGEIj48L3JlY3Q+CjxyZWN0IHdpZHRoPSIxIiBoZWlnaHQ9IjEiIGZpbGw9IiMzMzMiPjwvcmVjdD4KPC9zdmc+')]">
-                                <p
-                                    class="text-[2.5rem] font-tech text-white font-bold opacity-30 group-hover:opacity-100 group-hover:text-[#ff6b00] transition-all mb-2">
-                                    AZ</p>
-                                <p class="text-center font-tech text-[12px] tracking-wide text-neutral-400 group-hover:text-white"
-                                    data-lang-key="certAZURE"></p>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Other Skills -->
-                    <div class="reveal">
-                        <h3 class="text-2xl font-tech font-bold text-white mb-8 flex items-center gap-4">
-                            <span
-                                class="h-[2px] w-12 bg-gradient-to-r from-[#ff6b00] to-transparent inline-block"></span>
-                            <span data-lang-key="certsTitle2"></span>
-                        </h3>
-                        <div class="grid grid-cols-2 gap-4">
-                            <div class="tech-box p-6 flex items-center gap-6">
-                                <span class="font-tech text-4xl text-[#ff6b00] font-bold">925</span>
-                                <span class="text-lg font-tech tracking-widest text-neutral-200">TOEIC</span>
-                            </div>
-                            <div class="tech-box p-6 flex items-center gap-6 group">
-                                <img src="./assets/images/skills/python.png" class="h-10 w-10 transition-all">
-                                <span class="text-lg font-tech tracking-widest text-neutral-200">PYTHON</span>
-                            </div>
-                            <div class="tech-box p-6 flex items-center gap-6 group">
-                                <img src="./assets/images/skills/SQL.png" class="h-10 w-10 transition-all">
-                                <span class="text-lg font-tech tracking-widest text-neutral-200">MYSQL</span>
-                            </div>
-                            <div class="tech-box p-6 flex items-center gap-6 group">
-                                <img src="./assets/images/skills/Terraform.png" class="h-10 w-10 transition-all">
-                                <span class="text-lg font-tech tracking-widest text-neutral-200">TERRAFORM</span>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Section: Projects -->
-                <section id="projects" class="mb-24 scroll-mt-24">
-                    <div
-                        class="sticky top-0 z-20 -mx-6 mb-8 bg-[#050505]/95 px-6 py-6 backdrop-blur-md lg:sr-only border-b border-[#333]">
-                        <h2 class="text-sm font-tech tracking-[0.2em] accent-glow" data-lang-key="projectsHeader"></h2>
-                    </div>
-
-                    <div class="space-y-8">
-                        <!-- Projects loop -->
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-[#ff6b00] font-tech text-xl font-bold mt-1">.01</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle1">
-                                    </h3>
-                                    <p class="text-neutral-400" data-lang-key="projDesc1_1"></p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-neutral-500 font-tech text-xl font-bold mt-1">.02</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle2">
-                                    </h3>
-                                    <div class="text-neutral-400 space-y-3">
-                                        <p data-lang-key="projDesc2_1"></p>
-                                        <p data-lang-key="projDesc2_2"></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-neutral-500 font-tech text-xl font-bold mt-1">.03</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle3">
-                                    </h3>
-                                    <p class="text-neutral-400" data-lang-key="projDesc3_1"></p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-neutral-500 font-tech text-xl font-bold mt-1">.04</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle4">
-                                    </h3>
-                                    <div class="text-neutral-400 space-y-3">
-                                        <p data-lang-key="projDesc4_1"></p>
-                                        <p data-lang-key="projDesc4_2"></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-neutral-500 font-tech text-xl font-bold mt-1">.05</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle5">
-                                    </h3>
-                                    <div class="text-neutral-400 space-y-3">
-                                        <p data-lang-key="projDesc5_1"></p>
-                                        <p data-lang-key="projDesc5_2"></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-neutral-500 font-tech text-xl font-bold mt-1">.06</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle6">
-                                    </h3>
-                                    <p class="text-neutral-400" data-lang-key="projDesc6_1"></p>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-neutral-500 font-tech text-xl font-bold mt-1">.07</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle7">
-                                    </h3>
-                                    <div class="text-neutral-400 space-y-3">
-                                        <p data-lang-key="projDesc7_1"></p>
-                                        <p data-lang-key="projDesc7_2"></p>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <div class="tech-box reveal">
-                            <div class="flex items-start gap-5">
-                                <span class="text-neutral-500 font-tech text-xl font-bold mt-1">.08</span>
-                                <div>
-                                    <h3 class="text-xl font-tech font-bold text-white mb-4" data-lang-key="projTitle8">
-                                    </h3>
-                                    <p class="text-neutral-400" data-lang-key="projDesc8_1"></p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </section>
-
-                <!-- Section: Education -->
-                <section id="education" class="mb-24 scroll-mt-24 reveal">
-                    <div
-                        class="sticky top-0 z-20 -mx-6 mb-8 bg-[#050505]/95 px-6 py-6 backdrop-blur-md lg:sr-only border-b border-[#333]">
-                        <h2 class="text-sm font-tech tracking-[0.2em] accent-glow" data-lang-key="educationHeader"></h2>
-                    </div>
-
-                    <div class="tech-box overflow-hidden relative">
-                        <!-- Tech background elements -->
-                        <div class="absolute right-0 top-0 opacity-10 pointer-events-none">
-                            <svg width="200" height="200" viewBox="0 0 100 100">
-                                <circle cx="100" cy="0" r="80" fill="none" stroke="#ff6b00" stroke-width="2" />
-                                <circle cx="100" cy="0" r="60" fill="none" stroke="#fff" stroke-width="1" />
-                            </svg>
-                        </div>
-
-                        <h3 class="text-2xl font-bold text-white mb-4 font-tech">
-                            <a class="hover:text-[#ff6b00] transition-colors" href="https://www.ntpu.edu.tw/"
-                                target="_blank">
-                                <span data-lang-key="eduUni1"></span>
-                            </a>
-                        </h3>
-                        <p class="text-neutral-400 font-light leading-relaxed" data-lang-key="eduMajor1"></p>
-                    </div>
-                </section>
-
-            </main>
+<main id="top">
+  <section class="hero hero--split" data-enter aria-labelledby="hero-h">
+    <div class="wrap"><div class="hero-text grid hero__grid">
+      <div class="hero__text span-5">
+        <p class="hero__kicker" data-i18n="heroKicker">現任湛維智能 AI Engineer</p>
+        <h1 id="hero-h" data-i18n="heroH1">呂嘉洋，雲端 AI 與數據工程師</h1>
+        <p class="hero__lead" data-i18n="heroLead">我在 AWS 和 GCP 上設計數據與生成式 AI 架構，再用 Terraform 把部署自動化。手上有 10 張雲端證照，其中 3 張是 Professional 級。</p>
+        <div class="btn-row">
+          <a class="btn btn--primary" href="https://www.linkedin.com/in/max-lu-192b942b0" target="_blank" rel="noopener"><span data-i18n="cta">在 LinkedIn 聯絡我</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
         </div>
+      </div>
+      <div class="hero__media span-6 start-7">
+        <img src="assets/images/profile/portrait.jpg" alt="呂嘉洋穿深藍西裝、雙手抱胸的半身照" data-i18n-attr="alt:portraitAlt" width="1022" height="1360" style="--ly-pos: 50% 18%" fetchpriority="high" data-source="client" data-subject="portrait of Max Lu">
+        <div class="ly-float">
+          <div class="ly-float__row"><span data-i18n="floatLabel">AI Engineer</span><span data-i18n="floatDate">2026/06 至今</span></div>
+          <div class="ly-float__title" data-i18n="floatTitle">湛維智能</div>
+        </div>
+      </div>
+    </div></div>
+  </section>
+
+  <!-- word-highlight: one statement in its own section, one strong phrase. The Chinese text is spaced by phrase
+       so the moment has words to light; page.css closes the gaps. -->
+  <section class="section statement" id="about" data-moment="word-highlight" aria-label="關於我" data-i18n-attr="aria-label:aboutLabel">
+    <div class="wrap">
+      <p class="t-label" data-i18n="aboutLabel">關於我</p>
+      <p class="mo-wh__text" data-i18n="aboutText">我是 呂嘉洋， 朋友 <span class="g">叫我</span> Max。 從 國立臺北大學 資管所 畢業後， <span class="g">我在</span> <span class="g">AWS</span> <span class="g">和</span> <span class="g">GCP</span> 上 蓋 數據管線 與 <span class="g">生成式</span> <span class="g">AI</span> 平台， 也把 基礎設施 <span class="g">寫成</span> <strong><span class="g">Terraform</span> 模組</strong>， 讓 每一次 部署 都能 重來 一遍。</p>
     </div>
+  </section>
 
-    <!-- Translations & Interactivity -->
-    <script src="./assets/js/main.js"></script>
+  <section class="section" id="projects" aria-labelledby="projects-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="projects-h" data-i18n="projectsH">AI 與雲端專案</h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="proj-list">
+            <article class="proj proj--aws proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/opentofu.svg" alt="" width="40" height="40" data-icon="opentofu" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-fargate.svg" alt="" width="40" height="40" data-icon="aws-fargate" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-cognito.svg" alt="" width="40" height="40" data-icon="aws-cognito" loading="lazy"></span></span><span class="proj__title" data-i18n="z1Title">建置 JADE Online 多帳號 SaaS 環境</span><span class="proj__tags"><span class="tag tag--aws">AWS</span><span class="tag tag--iac">IaC</span></span></button><p class="proj__text" data-i18n="z1Text">用 OpenTofu 在 AWS 建置 dev、stg、prod 三個帳號的 SaaS 環境（ECS Fargate、Cognito SSO、WAF、RDS PITR），IaC 分成常駐層與可整層重建的一層。登入在 ALB 層完成，後端不必自己做驗證；WAF 實測擋下 XSS、SSRF、Log4Shell 與灌流量。部署以 GitHub OIDC 換取最小權限的 role，打 tag 加人工核准才上線。</p></article>
+            <article class="proj proj--ai proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/claude.svg" alt="" width="40" height="40" data-icon="claude" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/typescript.svg" alt="" width="40" height="40" data-icon="typescript" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/bun.svg" alt="" width="40" height="35" data-icon="bun" loading="lazy"></span></span><span class="proj__title" data-i18n="z2Title">開發 Env Builder 平台安裝 agent</span><span class="proj__tags"><span class="tag tag--ai">AI</span></span></button><p class="proj__text" data-i18n="z2Text">設計並開發由 LLM 以對話引導現場人員的安裝 agent：探勘節點、設定 OS 網路、產出驗證過的安裝設定檔，再接著安裝。LLM 只提議，程式驗證對錯，每個會改狀態的動作都要人核准，由程式強制執行；密碼不送進 LLM，節點操作以 SSH 白名單比對完整指令。以 TypeScript 與 Bun 打包成單一執行檔。</p></article>
+            <article class="proj proj--gcp proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/kubernetes.svg" alt="" width="40" height="39" data-icon="kubernetes" loading="lazy"></span></span><span class="proj__title" data-i18n="t1Title">主講 Google Cloud GPU 線上研討會</span><span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--ai">AI</span></span></button><p class="proj__text" data-i18n="t1Text">2026/06/09 在羽昇國際主辦的線上研討會主講〈<a href="https://www.wingwill.com.tw/activities/google-cloud-gpu-ai-accelerator-event-2606/" target="_blank" rel="noopener">企業 AI 轉型必看：Google Cloud GPU 全場景應用實踐路徑</a>〉。比較地端與雲端 GPU 的成本，說明 GPU 與 TPU 怎麼選，再現場示範：在 GKE 開出自動擴展的 GPU 叢集、用 vLLM 部署模型，並比較不同 GPU 規格的推論效能。</p></article>
+            <article class="proj proj--ai"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-redshift.svg" alt="" width="40" height="40" data-icon="aws-redshift" loading="lazy"></span></span><span class="proj__title" data-i18n="p1Title">為製造業部署生成式 AI 平台</span><span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span><span class="tag tag--data">Data</span></span></button><p class="proj__text" data-i18n="p1Text">用 Amazon Bedrock 建出自動化的 RAG 架構，再整合 Amazon Redshift 與 Python 處理大規模資料。</p></article>
+            <article class="proj proj--ai"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/javascript.svg" alt="" width="40" height="40" data-icon="javascript" loading="lazy"></span></span><span class="proj__title" data-i18n="p2Title">開發國科會 AI 虛擬網球教練</span><span class="proj__tags"><span class="tag tag--ai">AI</span></span></button><p class="proj__text" data-i18n="p2Text">我是核心成員，負責生成式 AI 後端：透過 API 串接 LLM，給球員即時回饋。系統介面用 JavaScript 開發。</p></article>
+            <article class="proj proj--ai"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-lambda.svg" alt="" width="40" height="40" data-icon="aws-lambda" loading="lazy"></span></span><span class="proj__title" data-i18n="p3Title">建立零售時間序列預測模型</span><span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span><span class="tag tag--data">Data</span></span></button><p class="proj__text" data-i18n="p3Text">用 AWS Lambda 建自動化 ETL 管線清洗資料，再以 SageMaker Canvas 建模，預測準確率 83%。</p></article>
+            <article class="proj proj--gcp"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-tall" src="assets/icons/looker.svg" alt="" width="25" height="40" data-icon="looker" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span></span><span class="proj__title" data-i18n="m1Name">GCP Looker 技術諮詢與顧問（TAM）</span><span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--data">Data</span></span></button><p class="proj__text" data-i18n="m1Text">主導金融數據中台的 Looker 導入策略與架構諮詢。</p></article>
+            <article class="proj proj--aws"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/terraform.svg" alt="" width="35" height="40" data-icon="terraform" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span></span><span class="proj__title" data-i18n="m2Name">AWS 模組化基礎設施自動化部署</span><span class="proj__tags"><span class="tag tag--aws">AWS</span><span class="tag tag--iac">IaC</span></span></button><p class="proj__text" data-i18n="m2Text">用 Terraform 建出高可用的三層式架構，並開發參數化模組，換變數就能部署。</p></article>
+            <article class="proj proj--gcp"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/vault.svg" alt="" width="40" height="40" data-icon="vault" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/terraform.svg" alt="" width="35" height="40" data-icon="terraform" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span></span><span class="proj__title" data-i18n="m3Name">Vault 與 Terraform 的 GCP 架構轉型</span><span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--iac">IaC</span></span></button><p class="proj__text" data-i18n="m3Text">整合 Vault，把 GCP 金鑰改成動態憑證。</p></article>
+            <article class="proj proj--aws"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-cloudwatch.svg" alt="" width="40" height="40" data-icon="aws-cloudwatch" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-eventbridge.svg" alt="" width="40" height="40" data-icon="aws-eventbridge" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-lambda.svg" alt="" width="40" height="40" data-icon="aws-lambda" loading="lazy"></span></span><span class="proj__title" data-i18n="m4Name">自動化雲環境維運系統</span><span class="proj__tags"><span class="tag tag--aws">AWS</span></span></button><p class="proj__text" data-i18n="m4Text">CloudWatch、EventBridge 與 Lambda 自動修復 EC2，再串 API Gateway 自動節能。</p></article>
+            <article class="proj proj--ai"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/python.svg" alt="" width="40" height="40" data-icon="python" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span></span><span class="proj__title" data-i18n="m5Name">企業 AWS 技術追蹤工具</span><span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span></span></button><p class="proj__text" data-i18n="m5Text">Python 爬蟲加上 Prompt Engineering，自動摘要最新的技術文件。</p></article>
+        </div>
+      </div>
+    </div>
+  </section>
+  <dialog class="proj-panel" id="proj-panel" aria-labelledby="proj-panel-title">
+    <div class="proj-panel__visual" aria-hidden="true"></div>
+    <button type="button" class="proj-panel__close" aria-label="關閉" data-i18n-attr="aria-label:closeLabel"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+    <div class="proj-panel__body">
+      <h3 class="proj-panel__title" id="proj-panel-title"></h3>
+      <div class="proj-panel__tags"></div>
+      <p class="proj-panel__text"></p>
+    </div>
+  </dialog>
+
+  <section class="section" id="experience" aria-labelledby="experience-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="experience-h" data-i18n="experienceH">工作經歷與學歷</h2>
+      </div>
+      <div class="grid grid--top fill">
+        <div class="work">
+          <h3 class="sub-h" data-i18n="workH">工作經歷</h3>
+          <ul class="rows rows--work">
+            <li><span class="rows__name" data-i18n="e0Name">AI Engineer，<a href="https://www.zhanwei.ai/zh-TW" target="_blank" rel="noopener">湛維智能</a></span><span class="co-logo co-logo--dark"><img src="assets/images/logos/zhanwei.svg" alt="" width="135" height="26" loading="lazy"></span><p data-i18n="e0Text">湛維智能做 AI 原生的自動化維運基礎設施，讓資料中心與邊緣裝置自主修復。</p><span class="rows__value" data-i18n="e0Date">2026/06 至今</span></li>
+            <li><span class="rows__name" data-i18n="e1Name">雲端數據工程師，零壹科技 <a href="https://www.wingwill.com.tw/" target="_blank" rel="noopener">羽昇國際</a></span><span class="co-logo"><img src="assets/images/logos/wingwill.png" alt="" width="300" height="100" loading="lazy"></span><p data-i18n="e1Text">在 AWS 與 GCP 雙雲環境設計數據與生成式 AI 架構，並開發、導入 IaC 自動化平台。</p><span class="rows__value" data-i18n="e1Date">2025/05 – 2026/05</span></li>
+            <li><span class="rows__name" data-i18n="e2Name">研究助理，<a href="https://www.nstc.gov.tw/" target="_blank" rel="noopener">國科會</a> AI 網球教學系統</span><span class="co-logo"><img src="assets/images/logos/nstc.svg" alt="" width="132" height="40" loading="lazy"></span><p data-i18n="e2Text">以核心成員身分開發並部署 AI 虛擬網球教練，負責生成式 AI 後端，也參與專案管理。</p><span class="rows__value">2023/09 – 2025/09</span></li>
+            <li><span class="rows__name" data-i18n="e3Name">AWS 技術實習生，<a href="https://www.nextlink.cloud/" target="_blank" rel="noopener">博弘雲端</a></span><span class="co-logo"><img src="assets/images/logos/nextlink.png" alt="" width="474" height="57" loading="lazy"></span><p data-i18n="e3Text">撰寫並標準化 AWS 服務的技術文件，執行雲端概念驗證（PoC）支援客戶方案。</p><span class="rows__value">2024/04 – 2025/05</span></li>
+          </ul>
+        </div>
+        <div class="study">
+          <h3 class="sub-h" id="education" data-i18n="eduH">學歷</h3>
+          <ul class="rows">
+            <li><span class="rows__name" data-i18n="e4Name">資訊管理碩士，國立臺北大學</span><p data-i18n="e4Text">GPA 4.3 / 4.3。輔修經濟，修完英語商務溝通學分學程，TOEIC 925 分。</p></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="certs" aria-labelledby="certs-h">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 id="certs-h" data-i18n="certsH">10 張雲端證照</h2>
+        <p data-i18n="certsLead">AWS 7 張、Google Cloud 2 張、Azure 1 張，其中 3 張是 Professional 級。</p>
+      </div>
+      <ul class="cert-grid fill" role="img" aria-label="10 張雲端證照徽章" data-i18n-attr="aria-label:certsLabel">
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/SAP.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Solutions Architect</span><span class="cert__level">Professional</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/PDE.png" alt="" width="360" height="360" loading="lazy"><span class="cert__name">Google Cloud Data Engineer</span><span class="cert__level">Professional</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/PMLE.png" alt="" width="360" height="360" loading="lazy"><span class="cert__name">Google Cloud Machine Learning Engineer</span><span class="cert__level">Professional</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/MLS.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Machine Learning</span><span class="cert__level">Specialty</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/SAA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Solutions Architect</span><span class="cert__level">Associate</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/DEA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Data Engineer</span><span class="cert__level">Associate</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/MLA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Machine Learning Engineer</span><span class="cert__level">Associate</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/CCP.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Cloud Practitioner</span><span class="cert__level">Foundational</span></li>
+          <li class="cert"><img class="cert__badge" src="assets/images/certs/AIF.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS AI Practitioner</span><span class="cert__level">Foundational</span></li>
+          <li class="cert"><span class="cert__badge cert__badge--logo"><img src="assets/icons/azure.svg" alt="" width="64" height="64" data-icon="azure" loading="lazy"></span><span class="cert__name">Azure Data Scientist (DP-100)</span><span class="cert__level">Associate</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="footer closing" id="contact" aria-labelledby="close-h">
+  <div class="wrap">
+    <div class="closing__cta close--type">
+      <div class="section-head">
+        <h2 id="close-h" data-i18n="closeH">聯絡呂嘉洋</h2>
+        <p data-i18n="closeText">職缺、合作或技術上的問題，都可以在 LinkedIn 傳訊息給我。</p>
+      </div>
+      <a class="btn btn--primary btn--xl btn--wide" href="https://www.linkedin.com/in/max-lu-192b942b0" target="_blank" rel="noopener"><span data-i18n="cta">在 LinkedIn 聯絡我</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+    </div>
+    <div class="closing__links">
+      <div class="grid">
+        <div class="span-4 stack-4">
+          <a class="nav__logo" href="#top"><span class="mark" data-mark="ring" aria-hidden="true"></span><span data-i18n="name">呂嘉洋</span></a>
+          <p class="footer__lede" data-i18n="footerLede">雲端 AI 與數據工程師</p>
+        </div>
+        <div class="span-2 footer__col"><h3 data-i18n="navAbout">關於</h3><ul><li><a href="#about" data-i18n="fAbout">自我介紹</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="navProjects">專案</h3><ul><li><a href="#projects" data-i18n="fAi">全部專案</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="navExperience">經歷</h3><ul><li><a href="#experience" data-i18n="fWork">工作經歷</a></li><li><a href="#education" data-i18n="fEdu">學歷</a></li></ul></div>
+        <div class="span-2 footer__col"><h3 data-i18n="navCerts">證照</h3><ul><li><a href="#certs" data-i18n="fCerts">雲端證照</a></li></ul></div>
+      </div>
+      <div class="footer__legal">
+        <span>&copy; 2026 <span data-i18n="name">呂嘉洋</span></span>
+        <div class="socials">
+          <a href="https://github.com/MaxLu2002?tab=repositories" target="_blank" rel="noopener" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg></a>
+          <a href="https://medium.com/@chiayang.lu" target="_blank" rel="noopener" aria-label="Medium"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.21 0A4.201 4.201 0 0 0 0 4.21v15.58A4.201 4.201 0 0 0 4.21 24h15.58A4.201 4.201 0 0 0 24 19.79v-1.093c-.137.013-.278.02-.422.02-2.577 0-4.027-2.146-4.09-4.832a7.592 7.592 0 0 1 .022-.708c.093-1.186.475-2.241 1.105-3.022a3.885 3.885 0 0 1 1.395-1.1c.468-.237 1.127-.367 1.664-.367h.023c.101 0 .202.004.303.01V4.211A4.201 4.201 0 0 0 19.79 0Zm.198 5.583h4.165l3.588 8.435 3.59-8.435h3.864v.146l-.019.004c-.705.16-1.063.397-1.063 1.254h-.003l.003 10.274c.06.676.424.885 1.063 1.03l.02.004v.145h-4.923v-.145l.019-.005c.639-.144.994-.353 1.054-1.03V7.267l-4.745 11.15h-.261L6.15 7.569v9.445c0 .857.358 1.094 1.063 1.253l.02.004v.147H4.405v-.147l.019-.004c.705-.16 1.065-.397 1.065-1.253V6.987c0-.857-.358-1.094-1.064-1.254l-.018-.004zm19.25 3.668c-1.086.023-1.733 1.323-1.813 3.124H24V9.298a1.378 1.378 0 0 0-.342-.047Zm-1.862 3.632c-.1 1.756.86 3.239 2.204 3.634v-3.634z"/></svg></a>
+          <a href="https://hackmd.io/@mvFZJ_qaT5KyaJsJBsLz4Q" target="_blank" rel="noopener" aria-label="HackMD"><svg viewBox="-0.491 0.917 24.971 22.005" fill="currentColor" aria-hidden="true"><path d="M23.93 12.987c.006-.954-.289-1.489-1.035-1.86l-4.559-2.275q-.271-.135-.551-.239l-.03-3.085c-.02-.907-.293-1.485-1.039-1.857l-4.56-2.274a5.49 5.49 0 0 0-5.025.06l-5.86 3.1c-.648.343-.983.98-.998 1.626l-.272 4.67c-.012.441.157.914.576 1.166l4.878 2.924q.436.26.9.434l-.149 2.95c-.018.468.13.895.55 1.147l4.878 2.924a5.49 5.49 0 0 0 5.583.044l6.213-3.593c.43-.248.57-.68.57-1.152l-.071-4.71zM6.21 9.07c-1.035-.478-3.854-1.977-4.07-2.098-.487-.273-.51-.562-.484-.91a.96.96 0 0 1 .531-.793l5.579-2.838a4.26 4.26 0 0 1 3.819-.01c.994.496 2.984 1.488 3.978 1.986l.01.005a.96.96 0 0 1 .513 1.036.92.92 0 0 1-.495.678c-.077.042-4.35 2.346-5.202 2.804a4.67 4.67 0 0 1-4.178.14zm16.038 3.965c-.042.29-.204.567-.492.738l-5.313 3.159a4.34 4.34 0 0 1-4.31.076L8.235 14.87c-.708-.388-.712-1.418-.008-1.813l5.275-2.947a4.34 4.34 0 0 1 3.967-.14l4.201 1.976c.359.17.556.503.585.85q.01.12-.007.24z"/></svg></a>
+        </div>
+        <span class="credits" data-i18n="trademark">產品名稱與標誌為各所有者的商標</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- the language switch runs before the kit's modules, so the moment splits the final text -->
+<script src="assets/js/i18n.js"></script>
+<script src="assets/js/page.js"></script>
+<script src="assets/js/projects.js"></script>
+<script type="module" src="assets/system.js"></script>
+<script type="module" src="assets/motion/motion.js"></script>
+<script type="module" src="assets/layout/layout.js"></script>
 </body>
-
 </html>
