@@ -1,0 +1,50 @@
+/* Print: the page as a résumé on A4. Screens become flowing blocks; controls and the nav go. */
+@page { size: A4; margin: 14mm; }
+
+html, body { background: #fff !important; }
+header.nav, .nav__toggle, .btn-row, .ly-float, .closing__cta .btn, .closing__links .grid, .hero__kicker .dot { display: none !important; }
+
+main > section, footer.closing {
+  height: auto !important; min-height: 0 !important;
+  padding: 0 0 8mm !important; break-inside: avoid;
+}
+#projects { break-inside: auto; }
+.wrap { width: 100% !important; display: block !important; }
+.wrap > * + *, .group > * + * { margin-top: 5mm; }
+
+h1 { font-size: 24pt !important; }
+h2 { font-size: 15pt !important; }
+.section-head { margin-bottom: 3mm !important; }
+.mo-wh__text { font-size: 12pt !important; display: block !important; word-spacing: -0.28em !important; }
+.mo-wh .mo-w { color: #141a2b !important; }
+body, .card > p, .rows > li > p, .hero__lead { font-size: 10pt !important; line-height: 1.5 !important; }
+
+.hero__grid { display: grid !important; grid-template-columns: 1fr 32mm !important; gap: 6mm !important; }
+.hero__grid > * { grid-column: auto !important; }
+.hero__media { height: 42mm !important; }
+.hero-text, .hero__text { opacity: 1 !important; transform: none !important; }
+
+.grid { gap: 4mm !important; }
+.card { padding: 4mm !important; box-shadow: none !important; break-inside: avoid; }
+.card .panel { display: none !important; }
+.rows > li { padding-block: 2.5mm !important; break-inside: avoid; }
+.ic-tile { box-shadow: none !important; }
+.footer__legal { border: 0 !important; }
+.closing__cta .section-head p::after { content: " linkedin.com/in/max-lu-192b942b0"; font-weight: 500; }
+
+/* paper is about 794px wide, so the tablet rules apply: undo the ones that only suit a screen */
+.mo-wh .mo-wh__text strong, .mo-wh .mo-w, .mo-wh .mo-i, .mo-wh .g { display: inline !important; }
+.mo-wh .g { margin-right: 0.5em !important; }
+.hero { padding: 0 !important; }
+.hero__media { height: 38mm !important; align-self: start; }
+.hero__media > img { height: 100% !important; }
+#projects .grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 0 !important; }
+#projects .grid > .card { display: block !important; grid-column: auto !important; padding: 0 !important; }
+#more-projects .ic-grid, .socials { display: none !important; }
+#more-projects .grid > .rows, #experience .grid > .rows { grid-column: 1 / -1 !important; }
+#experience .grid { display: block !important; }
+#experience .certs { display: block !important; height: auto !important; margin-top: 4mm; }
+#experience .badges { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: none !important; gap: 4mm !important; }
+#experience .badges > img { height: 26mm !important; padding: 2mm !important; }
+.rows > li > p, .certs__more { max-width: none !important; }
+.closing__cta .section-head { margin-bottom: 0 !important; }
