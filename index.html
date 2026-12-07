@@ -113,17 +113,121 @@
       </div>
       <div class="grid grid--top fill">
         <div class="proj-list">
-            <article class="proj proj--aws proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/opentofu.svg" alt="" width="40" height="40" data-icon="opentofu" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-fargate.svg" alt="" width="40" height="40" data-icon="aws-fargate" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-cognito.svg" alt="" width="40" height="40" data-icon="aws-cognito" loading="lazy"></span></span><span class="proj__title" data-i18n="z1Title">建置 JADE Online 多帳號 SaaS 環境</span><span class="proj__tags"><span class="tag tag--aws">AWS</span><span class="tag tag--iac">IaC</span></span></button><p class="proj__text" data-i18n="z1Text">用 OpenTofu 在 AWS 建置 dev、stg、prod 三個帳號的 SaaS 環境（ECS Fargate、Cognito SSO、WAF、RDS PITR），IaC 分成常駐層與可整層重建的一層。登入在 ALB 層完成，後端不必自己做驗證；WAF 實測擋下 XSS、SSRF、Log4Shell 與灌流量。部署以 GitHub OIDC 換取最小權限的 role，打 tag 加人工核准才上線。</p></article>
-            <article class="proj proj--ai proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/claude.svg" alt="" width="40" height="40" data-icon="claude" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/typescript.svg" alt="" width="40" height="40" data-icon="typescript" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/bun.svg" alt="" width="40" height="35" data-icon="bun" loading="lazy"></span></span><span class="proj__title" data-i18n="z2Title">開發 Env Builder 平台安裝 agent</span><span class="proj__tags"><span class="tag tag--ai">AI</span></span></button><p class="proj__text" data-i18n="z2Text">設計並開發由 LLM 以對話引導現場人員的安裝 agent：探勘節點、設定 OS 網路、產出驗證過的安裝設定檔，再接著安裝。LLM 只提議，程式驗證對錯，每個會改狀態的動作都要人核准，由程式強制執行；密碼不送進 LLM，節點操作以 SSH 白名單比對完整指令。以 TypeScript 與 Bun 打包成單一執行檔。</p></article>
-            <article class="proj proj--gcp proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/kubernetes.svg" alt="" width="40" height="39" data-icon="kubernetes" loading="lazy"></span></span><span class="proj__title" data-i18n="t1Title">主講 Google Cloud GPU 線上研討會</span><span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--ai">AI</span></span></button><p class="proj__text" data-i18n="t1Text">2026/06/09 在羽昇國際主辦的線上研討會主講〈<a href="https://www.wingwill.com.tw/activities/google-cloud-gpu-ai-accelerator-event-2606/" target="_blank" rel="noopener">企業 AI 轉型必看：Google Cloud GPU 全場景應用實踐路徑</a>〉。比較地端與雲端 GPU 的成本，說明 GPU 與 TPU 怎麼選，再現場示範：在 GKE 開出自動擴展的 GPU 叢集、用 vLLM 部署模型，並比較不同 GPU 規格的推論效能。</p></article>
-            <article class="proj proj--ai"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-redshift.svg" alt="" width="40" height="40" data-icon="aws-redshift" loading="lazy"></span></span><span class="proj__title" data-i18n="p1Title">為製造業部署生成式 AI 平台</span><span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span><span class="tag tag--data">Data</span></span></button><p class="proj__text" data-i18n="p1Text">用 Amazon Bedrock 建出自動化的 RAG 架構，再整合 Amazon Redshift 與 Python 處理大規模資料。</p></article>
-            <article class="proj proj--ai"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/javascript.svg" alt="" width="40" height="40" data-icon="javascript" loading="lazy"></span></span><span class="proj__title" data-i18n="p2Title">開發國科會 AI 虛擬網球教練</span><span class="proj__tags"><span class="tag tag--ai">AI</span></span></button><p class="proj__text" data-i18n="p2Text">我是核心成員，負責生成式 AI 後端：透過 API 串接 LLM，給球員即時回饋。系統介面用 JavaScript 開發。</p></article>
-            <article class="proj proj--ai"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-lambda.svg" alt="" width="40" height="40" data-icon="aws-lambda" loading="lazy"></span></span><span class="proj__title" data-i18n="p3Title">建立零售時間序列預測模型</span><span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span><span class="tag tag--data">Data</span></span></button><p class="proj__text" data-i18n="p3Text">用 AWS Lambda 建自動化 ETL 管線清洗資料，再以 SageMaker Canvas 建模，預測準確率 83%。</p></article>
-            <article class="proj proj--gcp"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-tall" src="assets/icons/looker.svg" alt="" width="25" height="40" data-icon="looker" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span></span><span class="proj__title" data-i18n="m1Name">GCP Looker 技術諮詢與顧問（TAM）</span><span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--data">Data</span></span></button><p class="proj__text" data-i18n="m1Text">主導金融數據中台的 Looker 導入策略與架構諮詢。</p></article>
-            <article class="proj proj--aws"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/terraform.svg" alt="" width="35" height="40" data-icon="terraform" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span></span><span class="proj__title" data-i18n="m2Name">AWS 模組化基礎設施自動化部署</span><span class="proj__tags"><span class="tag tag--aws">AWS</span><span class="tag tag--iac">IaC</span></span></button><p class="proj__text" data-i18n="m2Text">用 Terraform 建出高可用的三層式架構，並開發參數化模組，換變數就能部署。</p></article>
-            <article class="proj proj--gcp"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/vault.svg" alt="" width="40" height="40" data-icon="vault" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/terraform.svg" alt="" width="35" height="40" data-icon="terraform" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span></span><span class="proj__title" data-i18n="m3Name">Vault 與 Terraform 的 GCP 架構轉型</span><span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--iac">IaC</span></span></button><p class="proj__text" data-i18n="m3Text">整合 Vault，把 GCP 金鑰改成動態憑證。</p></article>
-            <article class="proj proj--aws proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-cloudwatch.svg" alt="" width="40" height="40" data-icon="aws-cloudwatch" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-eventbridge.svg" alt="" width="40" height="40" data-icon="aws-eventbridge" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-lambda.svg" alt="" width="40" height="40" data-icon="aws-lambda" loading="lazy"></span></span><span class="proj__title" data-i18n="m4Name">自動化雲環境維運系統</span><span class="proj__tags"><span class="tag tag--aws">AWS</span></span></button><p class="proj__text" data-i18n="m4Text">CloudWatch、EventBridge 與 Lambda 自動修復 EC2，再串 API Gateway 自動節能。</p></article>
-            <article class="proj proj--ai proj--wide"><button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel"><span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/python.svg" alt="" width="40" height="40" data-icon="python" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span></span><span class="proj__title" data-i18n="m5Name">企業 AWS 技術追蹤工具</span><span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span></span></button><p class="proj__text" data-i18n="m5Text">Python 爬蟲加上 Prompt Engineering，自動摘要最新的技術文件。</p></article>
+          <article class="proj proj--aws proj--wide">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/opentofu.svg" alt="" width="40" height="40" data-icon="opentofu" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-fargate.svg" alt="" width="40" height="40" data-icon="aws-fargate" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-cognito.svg" alt="" width="40" height="40" data-icon="aws-cognito" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="z1Title">建置 JADE Online 多帳號 SaaS 環境</span>
+              <span class="proj__tags"><span class="tag tag--aws">AWS</span><span class="tag tag--iac">IaC</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="z1How">用 OpenTofu 在 AWS 建置 dev、stg、prod 三個帳號的 SaaS 環境（ECS Fargate、Cognito SSO、WAF、RDS PITR），IaC 分成常駐層與可整層重建的一層。部署以 GitHub OIDC 換取最小權限的 role，打 tag 加人工核准才上線。</p>
+              <h4 data-i18n="detailOut">成果</h4><p class="proj__out" data-i18n="z1Out">登入在 ALB 層完成，後端不必自己做驗證；WAF 實測擋下 XSS、SSRF、Log4Shell 與灌流量。</p>
+            </div>
+          </article>
+          <article class="proj proj--ai proj--wide">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/claude.svg" alt="" width="40" height="40" data-icon="claude" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/typescript.svg" alt="" width="40" height="40" data-icon="typescript" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/bun.svg" alt="" width="40" height="35" data-icon="bun" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="z2Title">開發 Env Builder 平台安裝 agent</span>
+              <span class="proj__tags"><span class="tag tag--ai">AI</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailBg">背景</h4><p class="proj__bg" data-i18n="z2Bg">設計並開發由 LLM 以對話引導現場人員的安裝 agent：探勘節點、設定 OS 網路、產出驗證過的安裝設定檔，再接著安裝。</p>
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="z2How">LLM 只提議，程式驗證對錯，每個會改狀態的動作都要人核准，由程式強制執行；密碼不送進 LLM，節點操作以 SSH 白名單比對完整指令。</p>
+              <h4 data-i18n="detailOut">成果</h4><p class="proj__out" data-i18n="z2Out">以 TypeScript 與 Bun 打包成單一執行檔。</p>
+            </div>
+          </article>
+          <article class="proj proj--gcp proj--wide">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/kubernetes.svg" alt="" width="40" height="39" data-icon="kubernetes" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="t1Title">主講 Google Cloud GPU 線上研討會</span>
+              <span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--ai">AI</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailBg">背景</h4><p class="proj__bg" data-i18n="t1Bg">2026/06/09 在羽昇國際主辦的線上研討會主講〈<a href="https://www.wingwill.com.tw/activities/google-cloud-gpu-ai-accelerator-event-2606/" target="_blank" rel="noopener">企業 AI 轉型必看：Google Cloud GPU 全場景應用實踐路徑</a>〉。</p>
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="t1How">比較地端與雲端 GPU 的成本，說明 GPU 與 TPU 怎麼選，再現場示範：在 GKE 開出自動擴展的 GPU 叢集、用 vLLM 部署模型，並比較不同 GPU 規格的推論效能。</p>
+            </div>
+          </article>
+          <article class="proj proj--ai">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-redshift.svg" alt="" width="40" height="40" data-icon="aws-redshift" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="p1Title">為製造業部署生成式 AI 平台</span>
+              <span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span><span class="tag tag--data">Data</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="p1How">用 Amazon Bedrock 建出自動化的 RAG 架構，再整合 Amazon Redshift 與 Python 處理大規模資料。</p>
+            </div>
+          </article>
+          <article class="proj proj--ai">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/javascript.svg" alt="" width="40" height="40" data-icon="javascript" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="p2Title">開發國科會 AI 虛擬網球教練</span>
+              <span class="proj__tags"><span class="tag tag--ai">AI</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="p2How">我是核心成員，負責生成式 AI 後端：透過 API 串接 LLM，給球員即時回饋。系統介面用 JavaScript 開發。</p>
+            </div>
+          </article>
+          <article class="proj proj--ai">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-lambda.svg" alt="" width="40" height="40" data-icon="aws-lambda" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="p3Title">建立零售時間序列預測模型</span>
+              <span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span><span class="tag tag--data">Data</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="p3How">用 AWS Lambda 建自動化 ETL 管線清洗資料，再以 SageMaker Canvas 建模。</p>
+              <h4 data-i18n="detailOut">成果</h4><p class="proj__out" data-i18n="p3Out">預測準確率 83%。</p>
+            </div>
+          </article>
+          <article class="proj proj--gcp">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-tall" src="assets/icons/looker.svg" alt="" width="25" height="40" data-icon="looker" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="m1Name">GCP Looker 技術諮詢與顧問（TAM）</span>
+              <span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--data">Data</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="m1How">主導金融數據中台的 Looker 導入策略與架構諮詢。</p>
+            </div>
+          </article>
+          <article class="proj proj--aws">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/terraform.svg" alt="" width="35" height="40" data-icon="terraform" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="m2Name">AWS 模組化基礎設施自動化部署</span>
+              <span class="proj__tags"><span class="tag tag--aws">AWS</span><span class="tag tag--iac">IaC</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="m2How">用 Terraform 建出高可用的三層式架構，並開發參數化模組，換變數就能部署。</p>
+            </div>
+          </article>
+          <article class="proj proj--gcp">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/vault.svg" alt="" width="40" height="40" data-icon="vault" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/terraform.svg" alt="" width="35" height="40" data-icon="terraform" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/google-cloud.svg" alt="" width="40" height="32" data-icon="google-cloud" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="m3Name">Vault 與 Terraform 的 GCP 架構轉型</span>
+              <span class="proj__tags"><span class="tag tag--gcp">GCP</span><span class="tag tag--iac">IaC</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="m3How">整合 Vault，把 GCP 金鑰改成動態憑證。</p>
+            </div>
+          </article>
+          <article class="proj proj--aws proj--wide">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-cloudwatch.svg" alt="" width="40" height="40" data-icon="aws-cloudwatch" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-eventbridge.svg" alt="" width="40" height="40" data-icon="aws-eventbridge" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/aws-lambda.svg" alt="" width="40" height="40" data-icon="aws-lambda" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="m4Name">自動化雲環境維運系統</span>
+              <span class="proj__tags"><span class="tag tag--aws">AWS</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="m4How">CloudWatch、EventBridge 與 Lambda 自動修復 EC2，再串 API Gateway 自動節能。</p>
+            </div>
+          </article>
+          <article class="proj proj--ai proj--wide">
+            <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
+              <span class="proj__visual" role="img" aria-hidden="true"><span class="ic-tile ic-tile--56"><img class="ic ic-40" src="assets/icons/python.svg" alt="" width="40" height="40" data-icon="python" loading="lazy"></span><span class="ic-tile ic-tile--56"><img class="ic ic-40 ic-land" src="assets/icons/aws.svg" alt="" width="40" height="24" data-icon="aws" loading="lazy"></span></span>
+              <span class="proj__title" data-i18n="m5Name">企業 AWS 技術追蹤工具</span>
+              <span class="proj__tags"><span class="tag tag--ai">AI</span><span class="tag tag--aws">AWS</span></span>
+            </button>
+            <div class="proj__text">
+              <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="m5How">Python 爬蟲加上 Prompt Engineering，自動摘要最新的技術文件。</p>
+            </div>
+          </article>
         </div>
       </div>
     </div>
@@ -134,7 +238,7 @@
     <div class="proj-panel__body">
       <h3 class="proj-panel__title" id="proj-panel-title"></h3>
       <div class="proj-panel__tags"></div>
-      <p class="proj-panel__text"></p>
+      <div class="proj-panel__text"></div>
     </div>
   </dialog>
 
