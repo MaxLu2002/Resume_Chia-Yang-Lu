@@ -88,10 +88,18 @@
         </div>
       </div>
       <div class="hero__media span-6 start-7">
-        <img src="assets/images/profile/portrait.jpg" alt="呂嘉洋穿深藍西裝、雙手抱胸的半身照" data-i18n-attr="alt:portraitAlt" width="1022" height="1360" style="--ly-pos: 50% 18%" fetchpriority="high" data-source="client" data-subject="portrait of Max Lu">
+        <img class="is-active" src="assets/images/profile/portrait.jpg" alt="呂嘉洋穿深藍西裝、雙手抱胸的半身照" data-i18n-attr="alt:portraitAlt" width="1022" height="1360" style="--ly-pos: 50% 18%" fetchpriority="high" data-source="client" data-subject="portrait of Max Lu">
+        <img src="assets/images/profile/portrait-02.svg" alt="佔位圖" data-i18n-attr="alt:portraitAlt2" width="600" height="798" decoding="async">
+        <img src="assets/images/profile/portrait-03.svg" alt="佔位圖" data-i18n-attr="alt:portraitAlt3" width="600" height="798" decoding="async">
         <div class="ly-float">
           <div class="ly-float__row"><span data-i18n="floatLabel">AI Engineer</span><span data-i18n="floatDate">2026/06 至今</span></div>
           <div class="ly-float__title" data-i18n="floatTitle">湛維智能</div>
+        </div>
+        <div class="portrait-ctrl" role="group" aria-label="照片輪播" data-i18n-attr="aria-label:carouselLabel">
+          <button type="button" class="portrait-ctrl__pause" aria-pressed="false" aria-label="暫停輪播" data-i18n-attr="aria-label:carouselPause"><svg class="portrait-ctrl__ic-pause" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1" width="2.5" height="8" rx="0.6" fill="currentColor"/><rect x="6" y="1" width="2.5" height="8" rx="0.6" fill="currentColor"/></svg><svg class="portrait-ctrl__ic-play" width="10" height="10" viewBox="0 0 10 10" aria-hidden="true"><path d="M2.2 1.2 8.8 5 2.2 8.8Z" fill="currentColor"/></svg></button>
+          <button type="button" class="portrait-ctrl__dot" aria-current="true" aria-label="第 1 張"></button>
+          <button type="button" class="portrait-ctrl__dot" aria-current="false" aria-label="第 2 張"></button>
+          <button type="button" class="portrait-ctrl__dot" aria-current="false" aria-label="第 3 張"></button>
         </div>
       </div>
     </div></div>
@@ -222,6 +230,7 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/page.js"></script>
 <script src="assets/js/projects.js"></script>
+<script src="assets/js/portrait.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>

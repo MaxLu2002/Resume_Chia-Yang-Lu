@@ -2,7 +2,7 @@
 @page { size: A4; margin: 14mm; }
 
 html, body { background: #fff !important; }
-header.nav, .nav__toggle, .btn-row, .ly-float, .closing__cta .btn, .closing__links .grid, .hero__kicker .dot { display: none !important; }
+header.nav, .nav__toggle, .btn-row, .ly-float, .portrait-ctrl, .closing__cta .btn, .closing__links .grid, .hero__kicker .dot { display: none !important; }
 
 main > section, footer.closing {
   height: auto !important; min-height: 0 !important;
@@ -37,7 +37,8 @@ body, .card > p, .rows > li > p, .hero__lead { font-size: 10pt !important; line-
 .mo-wh .g { margin-right: 0.5em !important; }
 .hero { padding: 0 !important; }
 .hero__media { height: 38mm !important; align-self: start; }
-.hero__media > img { height: 100% !important; }
+.hero__media > img { display: none !important; height: 100% !important; }
+.hero__media > img:first-of-type { display: block !important; opacity: 1 !important; }
 #projects .grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 0 !important; }
 #projects .grid > .card { display: block !important; grid-column: auto !important; padding: 0 !important; }
 #more-projects .ic-grid, .socials { display: none !important; }
