@@ -16,6 +16,35 @@
    tinted by its first tag, its title and up to three tags; its description stays in the page (for language and
    search) but shows only in the side panel the button opens */
 .hero__media .ly-float { border-color: var(--line-strong); }
+.hero__media > img { opacity: 0; transition: opacity 0.8s ease; }
+.hero__media > img.is-active { opacity: 1; }
+.portrait-ctrl { position: absolute; z-index: 2; right: var(--s-5); bottom: var(--s-5); display: inline-flex; align-items: center; gap: 4px; padding: 4px 8px; background: color-mix(in oklab, var(--bg) 82%, transparent); border: 1px solid var(--line-strong); border-radius: 999px; }
+.portrait-ctrl[hidden] { display: none; }
+.portrait-ctrl__pause, .portrait-ctrl__dot { position: relative; display: grid; place-items: center; width: 24px; height: 24px; padding: 0; border: 0; border-radius: 999px; background: transparent; color: var(--muted); cursor: pointer; transition: color var(--m-out, 0.2s) var(--m-ease, ease), background var(--m-out, 0.2s) var(--m-ease, ease); }
+.portrait-ctrl__pause:hover, .portrait-ctrl__dot:hover { color: var(--ink); background: color-mix(in oklab, var(--ink) 10%, transparent); }
+.portrait-ctrl__pause:focus-visible, .portrait-ctrl__dot:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.portrait-ctrl__ic-play { display: none; }
+.portrait-ctrl__pause[aria-pressed="true"] .portrait-ctrl__ic-pause { display: none; }
+.portrait-ctrl__pause[aria-pressed="true"] .portrait-ctrl__ic-play { display: block; color: var(--accent); }
+.portrait-ctrl__dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; transition: transform var(--m-out, 0.2s) var(--m-ease, ease), background var(--m-out, 0.2s) var(--m-ease, ease); }
+.portrait-ctrl__dot[aria-current="true"] { color: var(--accent); }
+.portrait-ctrl__dot[aria-current="true"]::after { transform: scale(1.25); }
+@media (max-width: 1023px) {
+  .portrait-ctrl { top: var(--s-3); right: var(--s-3); bottom: auto; }
+}
+@media (max-width: 639px) {
+  .portrait-ctrl { gap: 2px; padding: 3px 6px; }
+  .portrait-ctrl__pause, .portrait-ctrl__dot { width: 22px; height: 22px; }
+  .portrait-ctrl__pause::before, .portrait-ctrl__dot::before { content: ""; position: absolute; inset: -11px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .hero__media > img { transition: none; }
+}
+@media print {
+  .portrait-ctrl { display: none !important; }
+  .hero__media > img { display: none !important; }
+  .hero__media > img:first-of-type { display: block !important; opacity: 1 !important; }
+}
 
 #projects { --h: 2; }
 #projects .proj-list { grid-column: 1 / -1; align-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); gap: var(--gutter); }

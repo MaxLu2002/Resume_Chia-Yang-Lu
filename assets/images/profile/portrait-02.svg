@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1022 1360" width="600" height="798">
+  <rect width="1022" height="1360" fill="#182235"/>
+  <rect x="0" y="680" width="1022" height="680" fill="#1f2d46"/>
+  <circle cx="511" cy="430" r="165" fill="#2a3d5e"/>
+  <path d="M210 920c0-150 135-250 301-250s301 100 301 250v120H210Z" fill="#2a3d5e"/>
+  <rect x="48" y="48" width="926" height="1264" rx="24" fill="none" stroke="#425e8c" stroke-width="4" stroke-dasharray="16 12"/>
+  <text x="511" y="720" text-anchor="middle" fill="#eef1f6" font-family="PingFang TC, Microsoft JhengHei, Noto Sans TC, system-ui, sans-serif" font-size="76" font-weight="500">照片 2</text>
+</svg>
