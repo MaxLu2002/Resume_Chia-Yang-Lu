@@ -27,11 +27,12 @@
 .proj__open::after { content: ""; position: absolute; top: var(--s-4); right: var(--s-4); width: 8px; height: 8px; border-top: 1.5px solid var(--ink); border-right: 1.5px solid var(--ink); opacity: 0.72; transform: rotate(45deg); transition: transform var(--m-out, 0.2s) var(--m-ease, ease), opacity var(--m-out, 0.2s) var(--m-ease, ease), border-color var(--m-out, 0.2s) var(--m-ease, ease); }
 .proj__open:hover::after { opacity: 1; border-color: var(--accent); transform: translateX(3px) rotate(45deg); }
 .proj__open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.proj__visual { flex: 1 1 auto; min-height: 96px; display: flex; align-items: center; justify-content: center; gap: var(--s-3); margin-bottom: var(--s-2); background: var(--tone-bg, var(--surface)); }
+.proj__visual { flex: 1 1 auto; min-height: 112px; display: flex; align-items: center; justify-content: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); margin-bottom: var(--s-2); background: var(--tone-bg, var(--surface)); }
+.proj__pixel { display: block; width: auto; max-width: 100%; height: 100%; max-height: 140px; aspect-ratio: 16 / 10; object-fit: contain; image-rendering: pixelated; }
 .proj__title { padding-inline: var(--s-4); font-weight: 500; line-height: 1.4; transition: color var(--m-out, 0.2s) var(--m-ease, ease); }
 .proj__open:hover .proj__title { color: var(--accent); }
 .proj__tags { display: flex; flex-wrap: wrap; gap: 6px; padding-inline: var(--s-4); }
-.proj__text { display: none; }
+.proj__stack, .proj__text { display: none; }
 
 /* the side panel: a modal dialog on the right, full height, the card's marks large on its tinted ground, then
    the title, tags and description. It slides in; reduced motion only fades */
@@ -44,7 +45,8 @@
 @starting-style { .proj-panel[open]::backdrop { opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .proj-panel { transform: none; opacity: 0; transition: opacity 0.2s, overlay 0.2s allow-discrete, display 0.2s allow-discrete; } .proj-panel[open] { opacity: 1; } @starting-style { .proj-panel[open] { opacity: 0; } } }
 :root:has(.proj-panel[open]) { overflow: hidden; }
-.proj-panel__visual { display: flex; align-items: center; justify-content: center; gap: var(--s-4); min-height: 200px; background: var(--tone-bg, var(--surface)); }
+.proj-panel__visual { display: flex; align-items: center; justify-content: center; gap: var(--s-4); min-height: 200px; padding: var(--s-4) var(--s-5); background: var(--tone-bg, var(--surface)); }
+.proj-panel__visual .proj__pixel { max-height: 180px; }
 .proj-panel__visual .ic-tile { --tile: 72px; }
 .proj-panel[data-tone="ai"] { --tone-bg: #2b1b19; } .proj-panel[data-tone="aws"] { --tone-bg: #2a2115; } .proj-panel[data-tone="gcp"] { --tone-bg: #162338; }
 .proj-panel[data-tone="data"] { --tone-bg: #152920; } .proj-panel[data-tone="iac"] { --tone-bg: #14282b; }
@@ -54,6 +56,11 @@
 .proj-panel__body { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-6) var(--s-6) var(--s-7, 48px); }
 .proj-panel__title { font-size: 1.5rem; font-weight: 500; line-height: 1.35; }
 .proj-panel__tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.proj-panel__stack { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); }
+.proj-panel__stack .ic-tile { --tile: 48px; }
+.proj-panel__stack .ic-40 { width: 28px; height: 28px; }
+.proj-panel__stack .ic-land { width: 28px; height: auto; }
+.proj-panel__stack .ic-tall { width: auto; height: 28px; }
 .proj-panel__text { display: flex; flex-direction: column; gap: var(--s-2); font-size: 1rem; line-height: 1.75; }
 .proj-panel__text h4 { font-size: var(--t-small, 0.875rem); font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: var(--s-3) 0 0; }
 .proj-panel__text h4:first-child { margin-top: 0; }
@@ -75,6 +82,9 @@
 /* the tablet: two across, a wide card takes the whole row */
 @media (min-width: 640px) and (max-width: 1023px) {
   #projects .proj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #projects .proj__open { gap: 6px; padding-bottom: var(--s-3); }
+  #projects .proj__visual { min-height: 80px; padding: 4px var(--s-3); margin-bottom: 2px; }
+  #projects .proj__pixel { max-height: 80px; }
   #projects .proj__visual .ic-tile { --tile: 56px; }
 }
 
@@ -142,11 +152,12 @@
   #experience { --hm: 2; }
   /* the cards grow the section past its two screens rather than run over the next one */
   #projects .grid.fill { flex: 1 0 auto; }
-  /* phones: one card a row, the marks in a tinted strip on the left, title and tags beside them */
+  /* phones: one card a row, the pixel scene in a tinted strip on the left, title and tags beside it */
   #projects .proj-list { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
   .proj--wide { grid-column: auto; }
-  .proj__open { display: grid; grid-template-columns: 72px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s-4); row-gap: var(--s-2); padding: 0 calc(var(--s-4) + 16px) 0 0; }
-  .proj__visual { grid-column: 1; grid-row: 1 / -1; flex-direction: column; gap: var(--s-2); min-height: 0; margin: 0; }
+  .proj__open { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s-4); row-gap: var(--s-2); padding: 0 calc(var(--s-4) + 16px) 0 0; }
+  .proj__visual { grid-column: 1; grid-row: 1 / -1; flex-direction: column; gap: var(--s-2); min-height: 82px; padding: 6px; margin: 0; }
+  .proj__pixel { width: 100%; height: auto; max-height: 76px; }
   #projects .proj__visual .ic-tile { --tile: 32px; }
   .proj__title { grid-column: 2; grid-row: 2; padding-inline: 0; }
   .proj__tags { grid-column: 2; grid-row: 3; padding-inline: 0; }
