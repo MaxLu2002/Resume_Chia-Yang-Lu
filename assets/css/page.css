@@ -54,7 +54,10 @@
 .proj-panel__body { display: flex; flex-direction: column; gap: var(--s-4); padding: var(--s-6) var(--s-6) var(--s-7, 48px); }
 .proj-panel__title { font-size: 1.5rem; font-weight: 500; line-height: 1.35; }
 .proj-panel__tags { display: flex; flex-wrap: wrap; gap: 6px; }
-.proj-panel__text { font-size: 1rem; line-height: 1.75; }
+.proj-panel__text { display: flex; flex-direction: column; gap: var(--s-2); font-size: 1rem; line-height: 1.75; }
+.proj-panel__text h4 { font-size: var(--t-small, 0.875rem); font-weight: 500; color: var(--muted); letter-spacing: 0.02em; margin: var(--s-3) 0 0; }
+.proj-panel__text h4:first-child { margin-top: 0; }
+.proj-panel__text p { margin: 0; }
 .proj-panel__text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .proj--ai { --tone-bg: #2b1b19; } .proj--aws { --tone-bg: #2a2115; } .proj--gcp { --tone-bg: #162338; }
 .proj--data { --tone-bg: #152920; } .proj--iac { --tone-bg: #14282b; }
