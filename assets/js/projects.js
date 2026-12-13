@@ -11,6 +11,7 @@
     visual: panel.querySelector('.proj-panel__visual'),
     title: panel.querySelector('.proj-panel__title'),
     tags: panel.querySelector('.proj-panel__tags'),
+    stack: panel.querySelector('.proj-panel__stack'),
     text: panel.querySelector('.proj-panel__text')
   };
   var TONES = ['ai', 'aws', 'gcp', 'data', 'iac'];
@@ -25,7 +26,8 @@
   function copyInto(target, source) {
     target.replaceChildren();
     if (!source) return;
-    Array.prototype.forEach.call(source.childNodes, function (node) {
+    var root = source.content || source;
+    Array.prototype.forEach.call(root.childNodes, function (node) {
       target.appendChild(node.cloneNode(true));
     });
   }
@@ -34,8 +36,9 @@
     copyInto(parts.visual, card.querySelector('.proj__visual'));
     copyInto(parts.title, card.querySelector('.proj__title'));
     copyInto(parts.tags, card.querySelector('.proj__tags'));
+    if (parts.stack) copyInto(parts.stack, card.querySelector('.proj__stack'));
     copyInto(parts.text, card.querySelector('.proj__text'));
-    parts.visual.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
+    panel.querySelectorAll('img').forEach(function (img) { img.loading = 'eager'; });
     panel.dataset.tone = toneOf(card);
     panel.showModal();
     panel.scrollTop = 0;

@@ -49,7 +49,8 @@ body, .card > p, .rows > li > p, .hero__lead { font-size: 10pt !important; line-
 .rows > li > p, .certs__more { max-width: none !important; }
 .closing__cta .section-head { margin-bottom: 0 !important; }
 
-/* projects: print only the outcome line; fall back to approach when a project has no outcome yet */
+/* projects: hide pixel-art thumbnails in print; print only the outcome line with approach fallback */
+.proj__visual, .proj__stack { display: none !important; }
 .proj__text { display: block !important; font-size: 9.5pt !important; line-height: 1.45 !important; }
 .proj__text h4, .proj__text p { display: none !important; }
 .proj__text .proj__out { display: block !important; }
