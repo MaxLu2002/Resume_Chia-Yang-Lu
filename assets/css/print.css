@@ -17,7 +17,7 @@ h2 { font-size: 15pt !important; }
 .section-head { margin-bottom: 3mm !important; }
 .mo-wh__text { font-size: 12pt !important; display: block !important; word-spacing: -0.28em !important; }
 .mo-wh .mo-w { color: #141a2b !important; }
-body, .card > p, .rows > li > p, .hero__lead { font-size: 10pt !important; line-height: 1.5 !important; }
+body, .card > p, .rows > li > p, .rows__points > li, .hero__lead { font-size: 10pt !important; line-height: 1.5 !important; }
 
 .hero__grid { display: grid !important; grid-template-columns: 1fr 32mm !important; gap: 6mm !important; }
 .hero__grid > * { grid-column: auto !important; }
