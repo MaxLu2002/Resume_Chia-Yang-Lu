@@ -13,6 +13,8 @@ assets/
   css/page.css          # page-specific styles
   js/i18n.js            # English strings
   js/page.js            # language switch
+  js/projects.js        # project detail side panel
+  js/portrait.js        # hero portrait carousel
   images/
     profile/            # portrait
     certs/              # certification badges
