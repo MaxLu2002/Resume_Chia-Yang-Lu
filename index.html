@@ -149,7 +149,9 @@
       <div class="section-head">
         <h2 id="projects-h" data-i18n="projectsH">AI 與雲端專案</h2>
       </div>
-      <div class="filter" role="group" aria-label="依標籤篩選專案" data-i18n-attr="aria-label:projFilterLabel" data-filter-target="proj-list">
+      <div class="filter" role="group" aria-label="依標籤篩選專案" data-i18n-attr="aria-label:projFilterLabel" data-filter-target="proj-list" data-filter-default="featured">
+        <!-- "featured" is pressed by filter.js on load; the markup keeps "all" pressed, so without script all eleven show -->
+        <button type="button" class="filter__btn" aria-pressed="false" data-filter-value="featured" data-i18n="filterFeatured">精選</button>
         <button type="button" class="filter__btn" aria-pressed="true" data-filter-value="all" data-i18n="filterAll">全部</button>
         <button type="button" class="filter__btn" aria-pressed="false" data-filter-value="ai" data-i18n="tagAi">AI</button>
         <button type="button" class="filter__btn" aria-pressed="false" data-filter-value="aws">AWS</button>
@@ -159,7 +161,7 @@
       </div>
       <div class="grid grid--top fill">
         <div class="proj-list" id="proj-list">
-          <article data-tags="aws iac" class="proj proj--aws">
+          <article data-tags="aws iac featured" class="proj proj--aws">
             <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
               <span class="proj__visual" aria-hidden="true"><img class="proj__pixel" src="assets/images/projects/z1.svg" alt="" width="288" height="180" loading="lazy"></span>
               <span class="proj__title" data-i18n="z1Title">建置多帳號 SaaS 環境</span>
@@ -171,7 +173,7 @@
               <h4 data-i18n="detailOut">成果</h4><p class="proj__out" data-i18n="z1Out">登入在 ALB 層完成，後端不必自己做驗證；WAF 實測擋下 XSS、SSRF、Log4Shell 與灌流量。</p>
             </div>
           </article>
-          <article data-tags="ai" class="proj proj--ai">
+          <article data-tags="ai featured" class="proj proj--ai">
             <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
               <span class="proj__visual" aria-hidden="true"><img class="proj__pixel" src="assets/images/projects/z2.svg" alt="" width="288" height="180" loading="lazy"></span>
               <span class="proj__title" data-i18n="z2Title">開發平台安裝 agent</span>
@@ -184,7 +186,7 @@
               <h4 data-i18n="detailOut">成果</h4><p class="proj__out" data-i18n="z2Out">以 TypeScript 與 Bun 打包成單一執行檔。</p>
             </div>
           </article>
-          <article data-tags="gcp ai" class="proj proj--gcp">
+          <article data-tags="gcp ai featured" class="proj proj--gcp">
             <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
               <span class="proj__visual" aria-hidden="true"><img class="proj__pixel" src="assets/images/projects/t1.svg" alt="" width="288" height="180" loading="lazy"></span>
               <span class="proj__title" data-i18n="t1Title">主講 Google Cloud GPU 線上研討會</span>
@@ -196,7 +198,7 @@
               <h4 data-i18n="detailHow">做法</h4><p class="proj__how" data-i18n="t1How">比較地端與雲端 GPU 的成本，說明 GPU 與 TPU 怎麼選，再現場示範：在 GKE 開出自動擴展的 GPU 叢集、用 vLLM 部署模型，並比較不同 GPU 規格的推論效能。</p>
             </div>
           </article>
-          <article data-tags="ai aws data" class="proj proj--ai">
+          <article data-tags="ai aws data featured" class="proj proj--ai">
             <button type="button" class="proj__open" aria-haspopup="dialog" aria-controls="proj-panel">
               <span class="proj__visual" aria-hidden="true"><img class="proj__pixel" src="assets/images/projects/p1.svg" alt="" width="288" height="180" loading="lazy"></span>
               <span class="proj__title" data-i18n="p1Title">為製造業部署生成式 AI 平台</span>

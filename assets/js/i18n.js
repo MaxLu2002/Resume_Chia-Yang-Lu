@@ -76,6 +76,7 @@ window.RESUME_I18N = Object.freeze({
     experienceH: 'Work experience and education',
     certsH: 'Certificates',
     certsFilterLabel: 'Filter certificates by category',
+    filterFeatured: 'Featured',
     filterAll: 'All',
     tagAi: 'AI',
     tagData: 'Data',
