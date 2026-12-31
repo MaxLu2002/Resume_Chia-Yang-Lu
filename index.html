@@ -76,6 +76,7 @@
 <link rel="modulepreload" href="assets/moments/lib.js">
 <link rel="modulepreload" href="assets/moments/word-highlight/moment.js">
 <link rel="stylesheet" href="assets/css/page.css">
+<link rel="stylesheet" href="assets/css/print.css" media="print">
 </head>
 <body>
 <!-- type: service (site-kind other)
@@ -114,6 +115,8 @@
         <p class="hero__lead" data-i18n="heroLead">現任 AI Engineer，開發以對話引導部署的 LLM agent；也在 AWS 與 GCP 設計雲端與數據架構，持有 10 張雲端證照（3 張 Professional 級）。</p>
         <div class="btn-row">
           <a class="btn btn--primary" href="https://www.linkedin.com/in/max-lu-192b942b0" target="_blank" rel="noopener"><span data-i18n="cta">在 LinkedIn 聯絡我</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+          <!-- the résumé as a file, made from this page's print stylesheet; page.js swaps the href for the English one -->
+          <a class="btn btn--secondary" href="assets/pdf/Max-Lu-resume-zh.pdf" download data-i18n="pdfCta" data-i18n-attr="href:pdfHref">下載 PDF 履歷</a>
         </div>
       </div>
       <div class="hero__media span-6 start-7">

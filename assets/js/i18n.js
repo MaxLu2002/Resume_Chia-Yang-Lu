@@ -16,6 +16,8 @@ window.RESUME_I18N = Object.freeze({
     heroKicker: 'AI Engineer at Zhanwei Intelligence today',
     heroH1: 'Max Lu, cloud AI and data engineer',
     heroLead: 'As an AI Engineer, I build conversational LLM agents for automated deployment, backed by AWS and GCP cloud architecture experience and 10 cloud certifications, 3 at Professional level.',
+    pdfCta: 'Download PDF résumé',
+    pdfHref: 'assets/pdf/Max-Lu-resume-en.pdf',
     portraitAlt: 'Max Lu in a navy suit with his arms crossed',
     floatLabel: 'AI Engineer',
     floatDate: '2026/06 – now',

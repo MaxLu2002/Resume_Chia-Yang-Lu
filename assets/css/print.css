@@ -1,57 +1,88 @@
-/* Print: the page as a résumé on A4. Screens become flowing blocks; controls and the nav go. */
-@page { size: A4; margin: 14mm; }
+/* Print: the page as a two-page résumé on white A4. index.html loads this with media="print", so the browser's
+   own Print and the PDFs under assets/pdf/ (made from this page by headless Chrome) come out the same.
+   Order on paper: name, title and contact, skills, work, projects, education, certificates. */
+@page { size: A4; margin: 13mm 14mm; }
 
-html, body { background: #fff !important; }
-header.nav, .nav__toggle, .btn-row, .ly-float, .closing__cta .btn, .closing__links .grid, .hero__kicker .dot { display: none !important; }
+/* paper, ink and type. The Chinese face is Arial Unicode MS on purpose: Chrome writes PingFang, Heiti and Hiragino
+   glyphs such as 工, 大 and 至 into a PDF as Kangxi radicals (U+2F00 block), so a search for 工程師 finds nothing
+   and a résumé parser reads noise. Arial Unicode MS keeps the real code points; Windows falls to JhengHei */
+:root { color-scheme: light; --ink: #111; --muted: #444; --line: #c9ccd3; --line-strong: #9aa0ab; --accent: #111; --bg: #fff; --surface: #fff; }
+html, body { background: #fff !important; color: #111 !important; }
+*, *::before, *::after { font-family: "Schibsted Grotesk", "Arial Unicode MS", "Microsoft JhengHei", "Noto Sans TC", sans-serif !important; box-shadow: none !important; text-shadow: none !important; animation: none !important; transition: none !important; }
+body { font-size: 9.5pt !important; line-height: 1.45 !important; display: flex; flex-direction: column; }
+a { color: inherit !important; text-decoration: none !important; }
 
-main > section, footer.closing {
-  height: auto !important; min-height: 0 !important;
-  padding: 0 0 8mm !important; break-inside: avoid;
-}
-#projects { break-inside: auto; }
-.wrap { width: 100% !important; display: block !important; }
-.wrap > * + *, .group > * + * { margin-top: 5mm; }
+/* what paper does not need: the nav, buttons, filters, pictures drawn for the screen, the side panel, the about
+   statement with its path (the hero's lead already says it), the footer's link columns */
+header.nav, .skip-link, .btn-row, .ly-float, .filter, #about, dialog, .proj__visual, .proj__tags, .proj__stack, .proj__open::after,
+.co-logo, .cert__badge, .closing__cta > .section-head, .closing__cta > .btn, .closing__links, .contact-mail__copy, .contact-mail__status { display: none !important; }
 
-h1 { font-size: 24pt !important; }
-h2 { font-size: 15pt !important; }
-.section-head { margin-bottom: 3mm !important; }
-.mo-wh__text { font-size: 12pt !important; display: block !important; word-spacing: -0.28em !important; }
-.mo-wh .mo-w { color: #141a2b !important; }
-body, .card > p, .rows > li > p, .rows__points > li, .hero__lead { font-size: 10pt !important; line-height: 1.5 !important; }
+/* every screen-tall section becomes a flowing block; main and the experience wrappers dissolve so the work list
+   and the education can be ordered apart, with the projects between them */
+main, #experience, #experience > .wrap, #experience .grid { display: contents !important; }
+main > section, footer.closing { display: block !important; height: auto !important; min-height: 0 !important; padding: 0 !important; margin: 0 !important; background: none !important; border: 0 !important; }
+.wrap { display: block !important; width: 100% !important; max-width: none !important; height: auto !important; padding: 0 !important; margin: 0 !important; }
+.hero { order: 1; } footer.closing { order: 2; } #skills { order: 3; } .work { order: 4; } #projects { order: 5; } .study { order: 6; } #certs { order: 7; }
+/* nothing is positioned on paper: Chrome writes positioned boxes into the PDF after the rest, which would put the
+   work list ahead of the name, and each project's line ahead of its title, for anything that reads the file's text */
+main > section, footer.closing, .wrap, .hero__grid, .hero__text, .proj, .proj__open { position: static !important; z-index: auto !important; isolation: auto !important; }
+#experience .section-head { display: none !important; }
+#skills, .work, #projects, .study, #certs { margin-top: 4.5mm !important; }
 
-.hero__grid { display: grid !important; grid-template-columns: 1fr 32mm !important; gap: 6mm !important; }
-.hero__grid > * { grid-column: auto !important; }
-.hero__media { height: 42mm !important; }
-.hero-text, .hero__text { opacity: 1 !important; transform: none !important; }
+/* headings: the name, then one small ruled heading a block */
+h1 { font-size: 19pt !important; line-height: 1.2 !important; letter-spacing: 0 !important; margin: 0 0 1.5mm !important; }
+h2, .sub-h { font-size: 10.5pt !important; font-weight: 700 !important; line-height: 1.3 !important; letter-spacing: 0 !important; color: #111 !important; margin: 0 0 1.8mm !important; padding-bottom: 1mm !important; border-bottom: 0.3mm solid #111 !important; max-width: none !important; }
+.section-head { display: block !important; max-width: none !important; margin: 0 !important; }
 
-.grid { gap: 4mm !important; }
-.card { padding: 4mm !important; box-shadow: none !important; break-inside: avoid; }
-.card .panel { display: none !important; }
-.rows > li { padding-block: 2.5mm !important; break-inside: avoid; }
-.ic-tile { box-shadow: none !important; }
-.footer__legal { border: 0 !important; }
-.closing__cta .section-head p::after { content: " linkedin.com/in/max-lu-192b942b0"; font-weight: 500; }
+/* the head of the page: kicker, name and lead beside a small portrait */
+.hero .hero-text, .hero .hero__text { opacity: 1 !important; transform: none !important; }
+.hero__grid { display: grid !important; grid-template-columns: minmax(0, 1fr) 24mm !important; gap: 6mm !important; align-items: start !important; }
+.hero__grid > * { grid-column: auto !important; grid-row: auto !important; }
+.hero__kicker { font-size: 9.5pt !important; font-weight: 500 !important; color: #444 !important; margin: 0 0 1mm !important; }
+.hero__lead { font-size: 9.5pt !important; line-height: 1.5 !important; max-width: none !important; margin: 0 !important; color: #111 !important; }
+.hero__media { height: 32mm !important; min-height: 0 !important; border-radius: 1.5mm !important; }
+.hero__media > img { width: 100% !important; height: 100% !important; object-fit: cover !important; }
 
-/* paper is about 794px wide, so the tablet rules apply: undo the ones that only suit a screen */
-.mo-wh .mo-wh__text strong, .mo-wh .mo-w, .mo-wh .mo-i, .mo-wh .g { display: inline !important; }
-.mo-wh .g { margin-right: 0.5em !important; }
-.hero { padding: 0 !important; }
-.hero__media { height: 38mm !important; align-self: start; }
-.hero__media > img { height: 100% !important; }
-#projects .grid { display: grid !important; grid-template-columns: repeat(3, minmax(0, 1fr)) !important; row-gap: 0 !important; }
-#projects .grid > .card { display: block !important; grid-column: auto !important; padding: 0 !important; }
-#more-projects .ic-grid, .socials { display: none !important; }
-#more-projects .grid > .rows, #experience .grid > .rows { grid-column: 1 / -1 !important; }
-#experience .grid { display: block !important; }
-#experience .certs { display: block !important; height: auto !important; margin-top: 4mm; }
-#experience .badges { display: grid !important; grid-template-columns: repeat(4, minmax(0, 1fr)) !important; grid-template-rows: none !important; gap: 4mm !important; }
-#experience .badges > img { height: 26mm !important; padding: 2mm !important; }
-.rows > li > p, .certs__more { max-width: none !important; }
-.closing__cta .section-head { margin-bottom: 0 !important; }
+/* contact: one line under the head. The LinkedIn and GitHub addresses are written out, a printed link cannot be pressed */
+.closing__cta { display: block !important; min-height: 0 !important; }
+.contact-mail { display: block !important; margin: 2mm 0 0 !important; font-size: 9.5pt !important; color: #111 !important; }
+.contact-mail__label { color: #444 !important; margin-right: 0.6em; }
+.contact-mail__link { display: inline !important; min-height: 0 !important; font-weight: 500 !important; }
+.contact-mail::after { content: "　LinkedIn  linkedin.com/in/max-lu-192b942b0　GitHub  github.com/MaxLu2002"; color: #111; }
 
-/* projects: hide pixel-art thumbnails in print; print only the outcome line with approach fallback */
-.proj__visual, .proj__stack { display: none !important; }
-.proj__text { display: block !important; font-size: 9.5pt !important; line-height: 1.45 !important; }
-.proj__text h4, .proj__text p { display: none !important; }
-.proj__text .proj__out { display: block !important; }
-.proj__text:not(:has(.proj__out)) .proj__how { display: block !important; }
+/* skills: four groups, each its name and its items run on in a line */
+.skills { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; gap: 1.2mm 8mm !important; }
+.skills__group { display: block !important; padding: 0 !important; border: 0 !important; }
+.skills__group dt { display: inline !important; font-size: 9.5pt !important; font-weight: 700 !important; color: #111 !important; letter-spacing: 0 !important; margin-right: 0.8em; }
+.skills__group dd, .skills__group ul, .skills__group li { display: inline !important; font-size: 9.5pt !important; line-height: 1.45 !important; }
+.skills__group li:not(:last-child)::after { content: ", "; }
+
+/* work and education: the role and its dates on one line, the words under it */
+.rows { margin: 0 !important; padding: 0 !important; }
+.rows--work > li { display: grid !important; grid-template-columns: minmax(0, 1fr) auto !important; gap: 0.4mm 6mm !important; padding: 0 0 2.2mm !important; border: 0 !important; break-inside: avoid; }
+.rows--work > li:last-child { padding-bottom: 0 !important; }
+.rows--work .rows__name { grid-column: 1 !important; grid-row: 1 !important; font-weight: 700 !important; font-size: 9.5pt !important; }
+.rows--work .rows__value { grid-column: 2 !important; grid-row: 1 !important; color: #444 !important; font-size: 9.5pt !important; text-align: right !important; width: auto !important; }
+.rows--work > li > p, .rows--work > li > .rows__points { grid-column: 1 / -1 !important; grid-row: 2 !important; max-width: none !important; margin: 0 !important; font-size: 9.5pt !important; line-height: 1.45 !important; color: #111 !important; }
+.rows__points { gap: 0 !important; padding-left: 1.1em !important; }
+.study { display: block !important; }
+
+/* projects: all eleven whatever filter is pressed, two across, each its title and one line: the outcome, or the
+   approach where a project states no outcome */
+#projects .grid { display: block !important; height: auto !important; }
+#projects #proj-list { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-rows: auto !important; gap: 1.8mm 8mm !important; height: auto !important; }
+.proj { display: block !important; min-height: 0 !important; transform: none !important; break-inside: avoid; }
+.proj__open { display: block !important; padding: 0 !important; background: none !important; border-radius: 0 !important; overflow: visible !important; color: #111 !important; }
+.proj__title { display: block !important; padding: 0 !important; font-size: 9.5pt !important; font-weight: 700 !important; line-height: 1.4 !important; color: #111 !important; }
+.proj__text { display: block !important; font-size: 9pt !important; line-height: 1.42 !important; }
+.proj__text > * { display: none !important; }
+.proj__text > .proj__out { display: block !important; margin: 0 !important; }
+.proj__text:not(:has(.proj__out)) > .proj__how { display: block !important; margin: 0 !important; }
+
+/* certificates: twelve names with their level, two across so each stays on one line, no badges */
+.cert-grid { display: grid !important; grid-template-columns: repeat(2, minmax(0, 1fr)) !important; grid-template-rows: none !important; grid-auto-rows: auto !important; gap: 0.8mm 8mm !important; height: auto !important; }
+.cert { display: block !important; min-height: 0 !important; break-inside: avoid; }
+.cert__name { display: inline !important; min-height: 0 !important; font-size: 9pt !important; font-weight: 500 !important; line-height: 1.4 !important; }
+.cert__tags { display: inline !important; font-size: 8.5pt !important; color: #444 !important; margin-left: 0.5em; }
+.cert__tag { display: none !important; margin: 0 !important; }
+.cert__tag--level { display: inline !important; color: #444 !important; }
