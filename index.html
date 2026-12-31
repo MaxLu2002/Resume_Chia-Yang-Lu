@@ -282,22 +282,29 @@
   <section class="section" id="certs" aria-labelledby="certs-h">
     <div class="wrap">
       <div class="section-head">
-        <h2 id="certs-h" data-i18n="certsH">10 張雲端證照</h2>
-        <p data-i18n="certsLead">AWS 7 張、Google Cloud 2 張、Azure 1 張，其中 3 張是 Professional 級。</p>
+        <h2 id="certs-h" data-i18n="certsH">證照</h2>
       </div>
-      <ul class="cert-grid fill" role="img" aria-label="10 張雲端證照徽章" data-i18n-attr="aria-label:certsLabel">
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/SAP.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Solutions Architect</span><span class="cert__level">Professional</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/PDE.png" alt="" width="360" height="360" loading="lazy"><span class="cert__name">Google Cloud Data Engineer</span><span class="cert__level">Professional</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/PMLE.png" alt="" width="360" height="360" loading="lazy"><span class="cert__name">Google Cloud Machine Learning Engineer</span><span class="cert__level">Professional</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/MLS.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Machine Learning</span><span class="cert__level">Specialty</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/SAA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Solutions Architect</span><span class="cert__level">Associate</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/DEA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Data Engineer</span><span class="cert__level">Associate</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/MLA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Machine Learning Engineer</span><span class="cert__level">Associate</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/CCP.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Cloud Practitioner</span><span class="cert__level">Foundational</span></li>
-          <li class="cert"><img class="cert__badge" src="assets/images/certs/AIF.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS AI Practitioner</span><span class="cert__level">Foundational</span></li>
-          <li class="cert"><span class="cert__badge cert__badge--logo"><img src="assets/icons/azure.svg" alt="" width="64" height="64" data-icon="azure" loading="lazy"></span><span class="cert__name">Azure Data Scientist (DP-100)</span><span class="cert__level">Associate</span></li>
+      <div class="filter" role="group" aria-label="依類別篩選證照" data-i18n-attr="aria-label:certsFilterLabel" data-filter-target="cert-list">
+        <button type="button" class="filter__btn" aria-pressed="true" data-filter-value="all" data-i18n="filterAll">全部</button>
+        <button type="button" class="filter__btn" aria-pressed="false" data-filter-value="ai" data-i18n="tagAi">AI</button>
+        <button type="button" class="filter__btn" aria-pressed="false" data-filter-value="data" data-i18n="tagData">Data</button>
+        <button type="button" class="filter__btn" aria-pressed="false" data-filter-value="cloud" data-i18n="tagCloud">雲端架構</button>
+        <button type="button" class="filter__btn" aria-pressed="false" data-filter-value="lang" data-i18n="tagLang">語言</button>
+      </div>
+      <ul class="cert-grid fill" id="cert-list">
+          <li class="cert" data-tags="cloud"><img class="cert__badge" src="assets/images/certs/SAP.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Solutions Architect</span><span class="cert__tags"><span class="cert__tag cert__tag--cloud" data-i18n="tagCloud">雲端架構</span><span class="cert__tag cert__tag--level">Professional</span></span></li>
+          <li class="cert" data-tags="data"><img class="cert__badge" src="assets/images/certs/PDE.png" alt="" width="360" height="360" loading="lazy"><span class="cert__name">Google Cloud Data Engineer</span><span class="cert__tags"><span class="cert__tag cert__tag--data">Data</span><span class="cert__tag cert__tag--level">Professional</span></span></li>
+          <li class="cert" data-tags="ai"><img class="cert__badge" src="assets/images/certs/PMLE.png" alt="" width="360" height="360" loading="lazy"><span class="cert__name">Google Cloud Machine Learning Engineer</span><span class="cert__tags"><span class="cert__tag cert__tag--ai">AI</span><span class="cert__tag cert__tag--level">Professional</span></span></li>
+          <li class="cert" data-tags="ai"><img class="cert__badge" src="assets/images/certs/MLS.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Machine Learning</span><span class="cert__tags"><span class="cert__tag cert__tag--ai">AI</span><span class="cert__tag cert__tag--level">Specialty</span></span></li>
+          <li class="cert" data-tags="cloud"><img class="cert__badge" src="assets/images/certs/SAA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Solutions Architect</span><span class="cert__tags"><span class="cert__tag cert__tag--cloud" data-i18n="tagCloud">雲端架構</span><span class="cert__tag cert__tag--level">Associate</span></span></li>
+          <li class="cert" data-tags="data"><img class="cert__badge" src="assets/images/certs/DEA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Data Engineer</span><span class="cert__tags"><span class="cert__tag cert__tag--data">Data</span><span class="cert__tag cert__tag--level">Associate</span></span></li>
+          <li class="cert" data-tags="ai"><img class="cert__badge" src="assets/images/certs/MLA.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Machine Learning Engineer</span><span class="cert__tags"><span class="cert__tag cert__tag--ai">AI</span><span class="cert__tag cert__tag--level">Associate</span></span></li>
+          <li class="cert" data-tags="ai data"><span class="cert__badge cert__badge--logo"><img src="assets/icons/azure.svg" alt="" width="64" height="64" data-icon="azure" loading="lazy"></span><span class="cert__name">Azure Data Scientist (DP-100)</span><span class="cert__tags"><span class="cert__tag cert__tag--ai">AI</span><span class="cert__tag cert__tag--data">Data</span><span class="cert__tag cert__tag--level">Associate</span></span></li>
+          <li class="cert" data-tags="cloud"><img class="cert__badge" src="assets/images/certs/CCP.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS Cloud Practitioner</span><span class="cert__tags"><span class="cert__tag cert__tag--cloud" data-i18n="tagCloud">雲端架構</span><span class="cert__tag cert__tag--level">Foundational</span></span></li>
+          <li class="cert" data-tags="ai"><img class="cert__badge" src="assets/images/certs/AIF.png" alt="" width="300" height="300" loading="lazy"><span class="cert__name">AWS AI Practitioner</span><span class="cert__tags"><span class="cert__tag cert__tag--ai">AI</span><span class="cert__tag cert__tag--level">Foundational</span></span></li>
+          <li class="cert" data-tags="ai"><img class="cert__badge cert__badge--light" src="assets/images/certs/CC101.png" alt="" width="500" height="500" loading="lazy"><span class="cert__name">Claude Code 101</span><span class="cert__tags"><span class="cert__tag cert__tag--ai">AI</span></span></li>
+          <li class="cert" data-tags="lang"><img class="cert__badge cert__badge--light" src="assets/images/certs/TOEIC.png" alt="" width="263" height="263" loading="lazy"><span class="cert__name">TOEIC 925</span><span class="cert__tags"><span class="cert__tag cert__tag--lang" data-i18n="tagLang">語言</span></span></li>
       </ul>
-      <p class="cert-extra"><span data-i18n="langLabel">語言</span>　TOEIC 925</p>
     </div>
   </section>
 </main>
@@ -339,6 +346,7 @@
 <script src="assets/js/i18n.js"></script>
 <script src="assets/js/page.js"></script>
 <script src="assets/js/projects.js"></script>
+<script src="assets/js/filter.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
