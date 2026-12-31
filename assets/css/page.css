@@ -128,27 +128,50 @@
 .rows > li:has(a) a { transition: color var(--m-out, 0.2s) var(--m-ease, ease); }
 .rows > li:has(a):hover a { color: var(--accent); }
 
-/* all ten certification badges, whole and uncropped, five across: badge, name, level. The grid takes the
-   rest of the screen (.fill) and the badges grow or shrink to share it, so the section is never short or over */
-.cert-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); grid-auto-rows: minmax(0, 1fr); gap: var(--s-6) var(--gutter); }
+/* the tag filter over a list: a segmented control, one segment a tag, the pressed one filled. It is as wide as its
+   segments, and on a phone it runs the container's width. Filtered-out items leave the screen only, so
+   print keeps the whole list */
+.filter { display: flex; gap: 4px; width: fit-content; max-width: 100%; padding: 4px; margin-bottom: var(--s-5); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-lg); }
+.filter__btn { min-height: 36px; padding: 4px 16px; font: inherit; font-size: 0.875rem; font-weight: 500; white-space: nowrap; color: var(--muted); background: transparent; border: 0; border-radius: calc(var(--r-lg) - 4px); cursor: pointer; transition: color var(--m-out, 0.2s) var(--m-ease, ease), background var(--m-out, 0.2s) var(--m-ease, ease); }
+.filter__btn:hover { color: var(--ink); }
+.filter__btn[aria-pressed="true"] { color: var(--p-accent-ink); background: var(--accent); }
+.filter__btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+@media (max-width: 1023px) { .filter__btn { min-height: 44px; padding-inline: 10px; } }
+@media (max-width: 639px) {
+  .filter { width: 100%; }
+  .filter__btn { flex: 1 1 0; min-width: 0; padding-inline: 4px; font-size: 0.8125rem; }
+}
+@media screen { .is-filtered-out { display: none !important; } }
+@media print { .filter { display: none !important; } }
+
+/* twelve certificates, whole and uncropped, six across in two rows: badge, name, tags. The grid takes the rest of
+   the screen (.fill) and the badges grow or shrink to share it; the two rows stay when a filter leaves fewer
+   certificates, so a badge keeps its size */
+.cert-grid { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); grid-template-rows: repeat(2, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); }
 .cert { display: flex; flex-direction: column; gap: var(--s-1); min-height: 0; }
 .cert__badge { flex: 1 1 0; width: 100%; min-height: 80px; max-height: 240px; object-fit: contain; padding: var(--s-3); background: var(--surface); box-shadow: inset 0 0 0 1px var(--line); border-radius: var(--r-lg); margin-bottom: var(--s-2); }
+/* a mark drawn for a white page (the course image, the TOEIC mark) sits on a white tile */
+.cert__badge--light { background: #fff; box-shadow: none; }
 .cert__badge--logo { display: grid; place-items: center; }
 .cert__badge--logo > img { width: 40%; height: auto; max-height: 72px; }
 /* every name holds two lines, so the badges in a row stay one size whether a name wraps or not */
 .cert__name { font-weight: 500; line-height: 1.3; min-height: 2.6em; }
-.cert__level { color: var(--muted); font-size: 0.875rem; }
-.cert-extra { margin-top: var(--s-6); color: var(--muted); font-size: 0.875rem; }
-@media (max-width: 1023px) { .cert__name { font-size: 0.875rem; } }
-/* the tablet: five across makes tall thin tiles, so each certificate is a row, badge beside its name, two columns */
+/* the tags are words in the tag colours of the project cards, the category first and the level after it in the
+   quiet colour, so the line starts on the tile's left edge like the name above it */
+.cert__tags { font-size: 0.875rem; line-height: 1.5; color: var(--muted); }
+.cert__tag { margin-right: 0.75em; white-space: nowrap; }
+.cert__tag--ai { color: #ffb4a2; } .cert__tag--data { color: #8ce2b0; } .cert__tag--cloud { color: #c9b8ff; } .cert__tag--lang { color: #f5a8d0; }
+@media (max-width: 1023px) { .cert__name { font-size: 0.875rem; } .cert__tags { font-size: 0.8125rem; } }
+/* tablets: four across in three rows */
 @media (min-width: 640px) and (max-width: 1023px) {
-  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--gutter); }
-  .cert { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s-4); }
-  .cert__badge { grid-row: 1 / -1; height: 100%; width: auto; aspect-ratio: 1; max-height: 144px; margin: 0; }
-  .cert__name { grid-row: 2; min-height: 0; font-size: 1rem; }
-  .cert__level { grid-row: 3; }
+  .cert-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); }
 }
-@media (max-width: 639px) { .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-5) var(--gutter); } }
+/* phones: two across, each row as tall as its tiles, and the section grows with them */
+@media (max-width: 639px) {
+  .cert-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; gap: var(--s-5) var(--gutter); }
+  #certs .cert-grid.fill { flex: 1 0 auto; }
+  .cert__badge { flex: none; aspect-ratio: 4 / 3; height: auto; }
+}
 
 @media (max-width: 639px) {
   #projects, #certs { --hm: 2; }
