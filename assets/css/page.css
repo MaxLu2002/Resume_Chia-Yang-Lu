@@ -295,3 +295,35 @@ html[data-buttons="tonal"] .btn--secondary:hover { background: color-mix(in okla
   .proj-panel__body { padding: var(--s-5) var(--s-4) var(--s-6); }
   .closing__links .footer__lede { display: none; }
 }
+
+/* ---------------------------------------------------------------- the mode switch and light mode (RES-22)
+   the switch sits with the language link: a mark alone in the bar, the mark and its name in the phone menu */
+.nav__mode { display: inline-grid; place-items: center; flex: none; width: 44px; height: 44px; padding: 0; font: inherit; color: var(--ink); background: none; border: 1px solid var(--line-strong); border-radius: var(--r-btn); cursor: pointer; transition: border-color var(--m-out, 0.2s) var(--m-ease, ease), color var(--m-out, 0.2s) var(--m-ease, ease); }
+.nav__mode:hover { color: var(--accent); border-color: color-mix(in oklab, var(--ink) 35%, transparent); }
+.nav__mode[aria-pressed="true"] > svg { transform: rotate(180deg); }
+.nav__mode-text { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1023px) {
+  .nav.is-open .nav__actions > .nav__mode { display: inline-flex; order: 3; align-items: center; justify-content: center; gap: var(--s-2); width: 100%; height: 48px; font-size: var(--t-body); }
+  .nav.is-open .nav__mode-text { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+}
+
+/* light versions of the colours this file writes out: tags, shadows, logo plates. The pixel art is drawn on its
+   own dark ground, so a card's picture area keeps the dark tone in both modes and its arrow stays light */
+:root[data-mode="light"] .proj__open::after { border-color: #eef1f6; }
+:root[data-mode="light"] .proj-panel__close { color: #eef1f6; background: rgb(12 16 24 / 0.6); border-color: rgb(238 241 246 / 0.3); }
+:root[data-mode="light"] .tag--ai { color: #8a2a17; background: #f1d9d1; }
+:root[data-mode="light"] .tag--aws { color: #724400; background: #f0dfbd; }
+:root[data-mode="light"] .tag--gcp { color: #1b4a9a; background: #d5e1f5; }
+:root[data-mode="light"] .tag--data { color: #125c35; background: #d2e8d8; }
+:root[data-mode="light"] .tag--iac { color: #0c575b; background: #cfe6e6; }
+:root[data-mode="light"] .cert__tag--ai { color: #8a2a17; }
+:root[data-mode="light"] .cert__tag--data { color: #125c35; }
+:root[data-mode="light"] .cert__tag--cloud { color: #5236ad; }
+:root[data-mode="light"] .cert__tag--lang { color: #962062; }
+:root[data-mode="light"] .proj:hover { box-shadow: 0 12px 32px rgb(20 26 43 / 0.16); }
+:root[data-mode="light"] .proj-panel { box-shadow: -16px 0 48px rgb(20 26 43 / 0.2); }
+:root[data-mode="light"] .proj-panel::backdrop { background: rgb(20 26 43 / 0.45); }
+/* logos drawn for a white page sit on white with a hairline; the one drawn for a dark page keeps a dark plate */
+:root[data-mode="light"] .co-logo { background: #fff; box-shadow: inset 0 0 0 1px var(--line); }
+:root[data-mode="light"] .co-logo--dark { background: #141a2b; box-shadow: none; }
+:root[data-mode="light"] .cert__badge--light { box-shadow: inset 0 0 0 1px var(--line); }
