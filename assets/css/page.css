@@ -98,7 +98,7 @@
 .study { display: flex; flex-direction: column; align-self: stretch; }
 .study > .rows > li { border-bottom: 0; padding-bottom: 0; }
 
-/* each job is one line, the role left, its dates and the company's logo right, the words under it on the list's
+/* each job (and the degree, which has no dates) is one line, the role left, its dates and the company's logo right, the words under it on the list's
    full width, so every text block starts on the list's left line */
 .rows--work > li { grid-template-columns: minmax(0, 1fr) auto auto; align-items: center; column-gap: var(--s-4); }
 .rows--work .rows__name { grid-column: 1; grid-row: 1; }
