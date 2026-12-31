@@ -164,6 +164,20 @@
 .rows > li:has(a) a { transition: color var(--m-out, 0.2s) var(--m-ease, ease); }
 .rows > li:has(a):hover a { color: var(--accent); }
 
+/* the closing's second way to reach Max, under the LinkedIn button: the mail address as a link and a small button
+   that copies it. The live region is read out, never shown: the button's own label already changes */
+.contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: 0; max-width: none; color: var(--muted); }
+.contact-mail__link { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: color var(--m-out, 0.2s) var(--m-ease, ease); }
+.contact-mail__link:hover { color: var(--accent); }
+.contact-mail__copy { min-width: 76px; min-height: 36px; padding: 4px 14px; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); background: color-mix(in oklab, var(--ink) 18%, var(--bg)); border: 0; border-radius: 999px; cursor: pointer; transition: background var(--m-out, 0.2s) var(--m-ease, ease); }
+.contact-mail__copy:hover { background: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
+:is(.contact-mail__link, .contact-mail__copy):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+.contact-mail__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 1023px) { .contact-mail__copy { min-height: 44px; } .contact-mail__link { display: inline-flex; align-items: center; min-height: 44px; } }
+/* phones: the closing still fits one screen with the mail row in it */
+@media (max-width: 639px) { .closing__cta { gap: var(--s-3); } footer.closing > .wrap { row-gap: var(--s-5); } }
+@media print { .contact-mail__copy { display: none !important; } }
+
 /* the tag filter over a list: a segmented control, one segment a tag, the pressed one filled. It is as wide as its
    segments, and on a phone it runs the container's width. Filtered-out items leave the screen only, so
    print keeps the whole list */
