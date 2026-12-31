@@ -12,13 +12,14 @@
 :root:lang(zh-TW) :is(h1, h2) { line-height: 1.2; }
 :root:lang(zh-TW) .mo-wh__text { line-height: 1.4; }
 
-/* projects: cards, four across. Each card is one button showing the real marks of the tools it used on a ground
-   tinted by its first tag, its title and up to three tags; its description stays in the page (for language and
-   search) but shows only in the side panel the button opens */
+/* projects: eleven cards of one size, four across in three rows, the last cell left open. Each card is one button
+   showing its pixel scene on a ground tinted by its first tag, its title and up to three tags; its description
+   stays in the page (for language and search) but shows only in the side panel the button opens. The three rows
+   stay when a filter leaves fewer cards, so a card keeps its size */
 .hero__media .ly-float { border-color: var(--line-strong); }
 
 #projects { --h: 2; }
-#projects .proj-list { grid-column: 1 / -1; align-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(min-content, 1fr); gap: var(--gutter); }
+#projects .proj-list { grid-column: 1 / -1; align-self: stretch; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-template-rows: repeat(3, minmax(min-content, 1fr)); gap: var(--gutter); }
 #projects .proj__visual .ic-tile { --tile: 72px; }
 .proj { display: flex; min-height: 0; border-radius: var(--r-lg); transition: transform var(--m-out, 0.2s) var(--m-ease, ease), box-shadow var(--m-out, 0.2s) var(--m-ease, ease); }
 .proj:hover { transform: translateY(-2px); box-shadow: 0 12px 32px rgb(0 0 0 / 0.45); }
@@ -28,7 +29,7 @@
 .proj__open:hover::after { opacity: 1; border-color: var(--accent); transform: translateX(3px) rotate(45deg); }
 .proj__open:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .proj__visual { flex: 1 1 auto; min-height: 112px; display: flex; align-items: center; justify-content: center; gap: var(--s-3); padding: var(--s-2) var(--s-3); margin-bottom: var(--s-2); background: var(--tone-bg, var(--surface)); }
-.proj__pixel { display: block; width: auto; max-width: 100%; height: 100%; max-height: 140px; aspect-ratio: 16 / 10; object-fit: contain; image-rendering: pixelated; }
+.proj__pixel { display: block; width: auto; max-width: 100%; height: 100%; max-height: 180px; aspect-ratio: 16 / 10; object-fit: contain; image-rendering: pixelated; }
 .proj__title { padding-inline: var(--s-4); font-weight: 500; line-height: 1.4; transition: color var(--m-out, 0.2s) var(--m-ease, ease); }
 .proj__open:hover .proj__title { color: var(--accent); }
 .proj__tags { display: flex; flex-wrap: wrap; gap: 6px; padding-inline: var(--s-4); }
@@ -68,9 +69,6 @@
 .proj-panel__text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
 .proj--ai { --tone-bg: #2b1b19; } .proj--aws { --tone-bg: #2a2115; } .proj--gcp { --tone-bg: #162338; }
 .proj--data { --tone-bg: #152920; } .proj--iac { --tone-bg: #14282b; }
-/* eleven cards fill four rows of four: the two projects at the current job lead, each two cards wide, and three more
-   wide cards close the rows (the talk, the last two projects) */
-.proj--wide { grid-column: span 2; }
 .tag { padding: 2px 10px; font-size: 0.8125rem; font-weight: 500; line-height: 1.6; color: var(--ink); background: var(--surface); border-radius: 999px; }
 /* five tags only, each in its own colour: AI coral, AWS amber, GCP blue, Data green, IaC teal */
 .tag--ai { color: #ffb4a2; background: #361e1b; }
@@ -79,9 +77,9 @@
 .tag--data { color: #8ce2b0; background: #183326; }
 .tag--iac { color: #7ee3e6; background: #163236; }
 
-/* the tablet: two across, a wide card takes the whole row */
+/* the tablet: two across in six rows */
 @media (min-width: 640px) and (max-width: 1023px) {
-  #projects .proj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  #projects .proj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(min-content, 1fr)); }
   #projects .proj__open { gap: 6px; padding-bottom: var(--s-3); }
   #projects .proj__visual { min-height: 80px; padding: 4px var(--s-3); margin-bottom: 2px; }
   #projects .proj__pixel { max-height: 80px; }
@@ -179,8 +177,7 @@
   /* the cards grow the section past its two screens rather than run over the next one */
   #projects .grid.fill { flex: 1 0 auto; }
   /* phones: one card a row, the pixel scene in a tinted strip on the left, title and tags beside it */
-  #projects .proj-list { grid-template-columns: minmax(0, 1fr); gap: var(--s-3); }
-  .proj--wide { grid-column: auto; }
+  #projects .proj-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; gap: var(--s-3); }
   .proj__open { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s-4); row-gap: var(--s-2); padding: 0 calc(var(--s-4) + 16px) 0 0; }
   .proj__visual { grid-column: 1; grid-row: 1 / -1; flex-direction: column; gap: var(--s-2); min-height: 82px; padding: 6px; margin: 0; }
   .proj__pixel { width: 100%; height: auto; max-height: 76px; }
