@@ -12,6 +12,45 @@
 :root:lang(zh-TW) :is(h1, h2) { line-height: 1.2; }
 :root:lang(zh-TW) .mo-wh__text { line-height: 1.4; }
 
+/* the statement's stages are wrappers only: their phrases stay the paragraph's own flex items. The statement runs
+   a size under the kit's, so its five stages and the path under it share one screen */
+.mo-wh__text .st { display: contents; }
+#about .mo-wh__text { font-size: clamp(1.75rem, 2.5vw, 2.25rem); max-width: 1120px; }
+
+/* the path under the statement: five stops in the order the statement names them, each the pixel Max of that
+   stage, its name and the skills picked up there, and a link to its row under Experience. A line over the stops
+   fills as the statement is read. about.js adds .path--live once the statement's words are split: from then a
+   stop not yet reached rests dim with its skills held back, and steps in when the words reach it. Without that
+   class (no script, reduced motion) and in print every stop shows in full */
+.path { --path-p: 1; position: relative; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--gutter); margin-top: var(--s-7, 48px); padding: var(--s-5) 0 0; list-style: none; }
+.path::before, .path::after { content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 2px; background: var(--line-strong); }
+.path::after { background: var(--accent); transform: scaleX(var(--path-p)); transform-origin: left; transition: transform 0.4s var(--m-ease, ease); }
+.path__link { display: flex; flex-direction: column; gap: var(--s-2); color: inherit; text-decoration: none; }
+.path__link:focus-visible { outline: 2px solid var(--accent); outline-offset: 6px; border-radius: var(--r-sm, 6px); }
+.path__sprite { display: block; width: auto; height: 110px; aspect-ratio: 16 / 22; align-self: flex-start; margin-bottom: var(--s-2); image-rendering: pixelated; }
+.path__name { font-weight: 500; line-height: 1.4; transition: color var(--m-out, 0.2s) var(--m-ease, ease); }
+.path__link:hover .path__name, .path__stop.is-active .path__name { color: var(--accent); }
+.path__skills { display: flex; flex-direction: column; color: var(--muted); font-size: 0.875rem; line-height: 1.6; }
+.path--live .path__stop { transition: opacity 0.3s var(--m-ease, ease); }
+.path--live .path__skills { transition: opacity 0.3s var(--m-ease, ease), transform 0.3s var(--m-ease, ease); }
+.path--live .path__stop:not(.is-reached) { opacity: 0.5; }
+.path--live .path__stop:not(.is-reached) .path__skills { opacity: 0; transform: translateY(8px); }
+.path--live .path__stop.is-active .path__sprite { animation: path-hop 0.45s var(--m-ease, ease); }
+@keyframes path-hop { 40% { transform: translateY(-8px); } }
+@media print {
+  .path::after { transform: none; }
+  .path--live .path__stop, .path--live .path__skills { transition: none !important; }
+  .path--live .path__stop:not(.is-reached), .path--live .path__stop:not(.is-reached) .path__skills { opacity: 1 !important; transform: none !important; }
+}
+/* phones: the section takes two screens. A stop a row, the sprite left, its name and skills beside it */
+@media (max-width: 639px) {
+  #about { --hm: 2; }
+  #about .mo-wh__text { font-size: 1.625rem; }
+  .path { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-6); }
+  .path__link { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--s-4); row-gap: 2px; align-items: start; }
+  .path__sprite { grid-row: 1 / 3; height: 88px; margin: 0; }
+}
+
 /* projects: eleven cards of one size, four across in three rows, the last cell left open. Each card is one button
    showing its pixel scene on a ground tinted by its first tag, its title and up to three tags; its description
    stays in the page (for language and search) but shows only in the side panel the button opens. The three rows
