@@ -44,7 +44,6 @@
 }
 /* phones: the section takes two screens. A stop a row, the sprite left, its name and skills beside it */
 @media (max-width: 639px) {
-  #about { --hm: 2; }
   #about .mo-wh__text { font-size: 1.625rem; }
   .path { grid-template-columns: minmax(0, 1fr); gap: var(--s-5); margin-top: var(--s-6); }
   .path__link { display: grid; grid-template-columns: 64px minmax(0, 1fr); grid-template-rows: auto 1fr; column-gap: var(--s-4); row-gap: 2px; align-items: start; }
@@ -212,7 +211,10 @@
 
 @media (max-width: 639px) {
   #projects, #certs { --hm: 2; }
-  #experience { --hm: 2; }
+  /* the statement with its path, and the work list with the education, are as tall as their content: held to
+     whole screens they left some 600px of nothing before the next heading. The education follows the work */
+  main > :is(#about, #experience) { min-height: 0; }
+  #experience .grid.fill { flex: 1 0 auto; align-content: start; }
   /* the cards grow the section past its two screens rather than run over the next one */
   #projects .grid.fill { flex: 1 0 auto; }
   /* phones: one card a row, the pixel scene in a tinted strip on the left, title and tags beside it */
