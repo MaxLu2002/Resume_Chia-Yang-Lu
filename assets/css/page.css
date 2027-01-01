@@ -115,9 +115,18 @@
 .tag--data { color: #8ce2b0; background: #183326; }
 .tag--iac { color: #7ee3e6; background: #163236; }
 
+/* the section opens on the four featured projects (filter.js presses "featured" on load): one row of four on one
+   screen instead of three rows on two, so no empty rows hang under them. "All" and the tag filters bring the
+   three rows and the second screen back. Without script the list never takes this state and all eleven show */
+#projects:has(#proj-list[data-filter-active="featured"]) { --h: 1; --hm: 1; }
+/* a featured card is exactly as tall as a card under "all": there three rows share the list on two screens, so one
+   row is a third of this one-screen list plus the second screen, less the two gaps between the rows */
+#projects #proj-list[data-filter-active="featured"] { grid-template-rows: calc((100% + 100svh - 2 * var(--gutter)) / 3); align-content: start; }
+
 /* the tablet: two across in six rows */
 @media (min-width: 640px) and (max-width: 1023px) {
   #projects .proj-list { grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: repeat(6, minmax(min-content, 1fr)); }
+  #projects #proj-list[data-filter-active="featured"] { grid-template-rows: repeat(2, calc((100% + 100svh - 5 * var(--gutter)) / 6)); }
   #projects .proj__open { gap: 6px; padding-bottom: var(--s-3); }
   #projects .proj__visual { min-height: 80px; padding: 4px var(--s-3); margin-bottom: 2px; }
   #projects .proj__pixel { max-height: 80px; }
@@ -204,8 +213,16 @@
 @media (max-width: 1023px) { .filter__btn { min-height: 44px; padding-inline: 10px; } }
 @media (max-width: 639px) {
   .filter { width: 100%; }
-  .filter__btn { flex: 1 1 0; min-width: 0; padding-inline: 4px; font-size: 0.8125rem; }
+  /* each segment takes its label's width and a share of what is left, so a long label (Featured) is never cut */
+  .filter__btn { flex: 1 1 auto; min-width: 28px; padding-inline: 4px; font-size: 0.8125rem; }
 }
+/* the narrowest phones: seven segments still fit, none under a thumb's 24px */
+@media (max-width: 359px) { .filter { gap: 2px; } .filter__btn { padding-inline: 2px; } }
+/* tablets: closer segments keep the seven under half the container, so the control still reads as a control and
+   not as a band across the section */
+@media (min-width: 640px) and (max-width: 1023px) { .filter__btn { padding-inline: 6px; } }
+/* small laptops: closer segments keep the control under half the container */
+@media (min-width: 1024px) and (max-width: 1279px) { .filter__btn { padding-inline: 12px; } }
 @media screen { .is-filtered-out { display: none !important; } }
 @media print { .filter { display: none !important; } }
 
@@ -248,6 +265,7 @@
   #projects .grid.fill { flex: 1 0 auto; }
   /* phones: one card a row, the pixel scene in a tinted strip on the left, title and tags beside it */
   #projects .proj-list { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; grid-auto-rows: 1fr; gap: var(--s-3); }
+  #projects #proj-list[data-filter-active="featured"] { grid-template-rows: none; grid-auto-rows: calc((100% + 100lvh - 10 * var(--s-3)) / 11); }
   .proj__open { display: grid; grid-template-columns: 120px minmax(0, 1fr); grid-template-rows: 1fr auto auto 1fr; column-gap: var(--s-4); row-gap: var(--s-2); padding: 0 calc(var(--s-4) + 16px) 0 0; }
   .proj__visual { grid-column: 1; grid-row: 1 / -1; flex-direction: column; gap: var(--s-2); min-height: 82px; padding: 6px; margin: 0; }
   .proj__pixel { width: 100%; height: auto; max-height: 76px; }
