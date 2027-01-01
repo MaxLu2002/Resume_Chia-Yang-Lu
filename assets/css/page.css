@@ -199,11 +199,16 @@
 .contact-mail { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin: 0; max-width: none; color: var(--muted); }
 .contact-mail__link { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line-strong); text-underline-offset: 4px; transition: color var(--m-out, 0.2s) var(--m-ease, ease); }
 .contact-mail__link:hover { color: var(--accent); }
-.contact-mail__copy { min-width: 76px; min-height: 36px; padding: 4px 14px; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); background: color-mix(in oklab, var(--ink) 18%, var(--bg)); border: 0; border-radius: 999px; cursor: pointer; transition: background var(--m-out, 0.2s) var(--m-ease, ease); }
+.contact-mail__copy { min-width: 76px; min-height: var(--btn-h, 44px); padding: 4px 14px; font: inherit; font-size: 0.875rem; font-weight: 500; color: var(--ink); background: color-mix(in oklab, var(--ink) 18%, var(--bg)); border: 0; border-radius: var(--r-btn); cursor: pointer; transition: background var(--m-out, 0.2s) var(--m-ease, ease); }
 .contact-mail__copy:hover { background: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
-:is(.contact-mail__link, .contact-mail__copy):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 999px; }
+/* the page's one secondary look: the hero's PDF button takes the copy button's fill, which stands off the dark
+   ground where the kit's 8% tonal fill reads as switched off. On phones it is the kit's text link under the filled one */
+html[data-buttons="tonal"] .btn--secondary { background: color-mix(in oklab, var(--ink) 18%, var(--bg)); }
+html[data-buttons="tonal"] .btn--secondary:hover { background: color-mix(in oklab, var(--ink) 26%, var(--bg)); }
+@media (max-width: 639px) { html[data-buttons="tonal"] .btn-row > .btn--secondary, html[data-buttons="tonal"] .btn-row > .btn--secondary:hover { background: none; } }
+:is(.contact-mail__link, .contact-mail__copy):focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: var(--r-btn); }
 .contact-mail__status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-@media (max-width: 1023px) { .contact-mail__copy { min-height: 44px; } .contact-mail__link { display: inline-flex; align-items: center; min-height: 44px; } }
+@media (max-width: 1023px) { .contact-mail__link { display: inline-flex; align-items: center; min-height: 44px; } }
 /* phones: the closing still fits one screen with the mail row in it */
 @media (max-width: 639px) { .closing__cta { gap: var(--s-3); } footer.closing > .wrap { row-gap: var(--s-5); } }
 @media print { .contact-mail__copy { display: none !important; } }
