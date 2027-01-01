@@ -124,6 +124,21 @@
   #projects .proj__visual .ic-tile { --tile: 56px; }
 }
 
+/* skills: four groups side by side, each a small heading over a plain list under one rule. Words only, set a
+   size up so a reader matching keywords finds them at a glance */
+.skills { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s-6) var(--gutter); margin: 0; }
+.skills__group { display: flex; flex-direction: column; gap: var(--s-3); padding-top: var(--s-4); border-top: 1px solid var(--line-strong); }
+.skills__group dt { font-size: var(--t-small, 14px); font-weight: 500; color: var(--muted); letter-spacing: 0.02em; }
+.skills__group dd { margin: 0; }
+.skills__group ul { display: flex; flex-direction: column; margin: 0; padding: 0; list-style: none; font-size: var(--t-lead, 1.25rem); line-height: 1.7; }
+@media (max-width: 1023px) { .skills { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* phones: two groups a row in the body size, and the section is as tall as its list */
+@media (max-width: 639px) {
+  main > #skills { min-height: 0; }
+  .skills { gap: var(--s-5) var(--gutter); }
+  .skills__group ul { font-size: 1rem; }
+}
+
 /* experience: the work list and, under it, the education block, each full width under its own small heading */
 #experience .grid > :is(.work, .study) { grid-column: 1 / -1; }
 #experience .grid { row-gap: var(--s-7, 48px); }
