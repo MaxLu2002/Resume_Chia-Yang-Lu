@@ -69,7 +69,18 @@
   --display-tracking-xl: -0.042em;
   --ly-scale: 0.98;
 }
+/* light mode (RES-22): the cream ground and navy accent the site had before the dark redesign. The script under
+   this block sets data-mode before the first paint; assets/js/mode.js runs the nav's switch */
+:root[data-mode="light"] {
+  color-scheme: light;
+  --p-bg: #f4f1ea; --p-surface: #e9e4d9; --p-ink: #141a2b; --p-muted: #555c6e;
+  --p-accent: #1d3a72; --p-accent-ink: #f4f1ea; --p-action: #1d3a72; --p-action-ink: #f4f1ea;
+  --p-inv-bg: #141a2b; --p-inv-surface: #212637; --p-inv-ink: #f4f1ea; --p-inv-muted: #96989c;
+  --p-inv-accent: #f4f1ea; --p-inv-accent-ink: #141a2b; --p-inv-action: #f4f1ea; --p-inv-action-ink: #141a2b;
+}
 </style>
+<!-- the visitor's saved mode, else the system's, set before the first paint so the page never flashes the other one -->
+<script>(function(){var h=document.documentElement,m=null;try{m=localStorage.getItem('resume-mode')}catch(e){}if(m!=='light'&&m!=='dark')m=window.matchMedia&&matchMedia('(prefers-color-scheme: light)').matches?'light':'dark';if(m!=='light')return;h.setAttribute('data-mode','light');h.setAttribute('data-tone','light');h.classList.remove('ic-dark');var t=document.querySelector('meta[name="theme-color"]');if(t)t.setAttribute('content','#f4f1ea')})()</script>
 <script>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
 <script>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
 <link rel="modulepreload" href="assets/moments/moments.js">
@@ -97,6 +108,7 @@
       <div class="nav__item"><a class="nav__link" href="#certs" data-i18n="navCerts">證照</a></div>
     </nav>
     <div class="nav__actions">
+      <button class="nav__mode" type="button" data-mode-toggle aria-pressed="false"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="6.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M9 2.75a6.25 6.25 0 0 1 0 12.5z" fill="currentColor"/></svg><span class="nav__mode-text" data-i18n="modeLabel">淺色模式</span></button>
       <a class="nav__link" href="?lang=en" hreflang="en" lang="en" data-lang-switch>English</a>
       <a class="btn btn--primary" href="https://www.linkedin.com/in/max-lu-192b942b0" target="_blank" rel="noopener" data-i18n="cta">在 LinkedIn 聯絡我</a>
     </div>
@@ -427,6 +439,7 @@
 <script src="assets/js/filter.js"></script>
 <script src="assets/js/about.js"></script>
 <script src="assets/js/contact.js"></script>
+<script src="assets/js/mode.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
