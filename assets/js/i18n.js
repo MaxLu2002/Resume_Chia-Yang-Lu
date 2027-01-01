@@ -39,6 +39,7 @@ window.RESUME_I18N = Object.freeze({
     detailBg: 'Background',
     detailHow: 'Approach',
     detailOut: 'Outcome',
+    detailLinks: 'Related links',
     z1Title: 'Building a multi-account SaaS environment',
     z1How: 'Built the dev, stg and prod SaaS accounts on AWS with OpenTofu (ECS Fargate, Cognito SSO, WAF, RDS PITR), the IaC split into a lasting layer and one that can be rebuilt whole. Deploys trade GitHub OIDC for least-privilege roles and ship only on a tag plus a human approval.',
     z1Out: 'Sign-in happens at the ALB, so the backend needs no auth of its own; the WAF was tested against XSS, SSRF, Log4Shell and floods and blocked them all.',

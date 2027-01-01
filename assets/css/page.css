@@ -105,6 +105,12 @@
 .proj-panel__text h4:first-child { margin-top: 0; }
 .proj-panel__text p { margin: 0; }
 .proj-panel__text a { color: var(--accent); text-decoration: underline; text-underline-offset: 3px; }
+/* a project with public code ends on its links: the source in the quiet colour, then the repository's own name */
+.proj-panel__text .proj__links { display: flex; flex-direction: column; gap: var(--s-1); margin: 0; padding: 0; list-style: none; }
+.proj-panel__text .proj__links li { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-3); }
+.proj__links-src { color: var(--muted); font-size: var(--t-small, 0.875rem); }
+.proj-panel__text .proj__links a { overflow-wrap: anywhere; }
+@media (max-width: 1023px) { .proj-panel__text .proj__links a { display: inline-flex; align-items: center; min-height: 44px; } }
 .proj--ai { --tone-bg: #2b1b19; } .proj--aws { --tone-bg: #2a2115; } .proj--gcp { --tone-bg: #162338; }
 .proj--data { --tone-bg: #152920; } .proj--iac { --tone-bg: #14282b; }
 .tag { padding: 2px 10px; font-size: 0.8125rem; font-weight: 500; line-height: 1.6; color: var(--ink); background: var(--surface); border-radius: 999px; }
@@ -201,6 +207,13 @@
 /* phones: the closing still fits one screen with the mail row in it */
 @media (max-width: 639px) { .closing__cta { gap: var(--s-3); } footer.closing > .wrap { row-gap: var(--s-5); } }
 @media print { .contact-mail__copy { display: none !important; } }
+
+/* the footer's three profiles carry their names beside the marks, so a visitor knows which is which */
+.footer__legal .socials { flex-wrap: wrap; }
+.footer__legal .socials a { display: inline-flex; align-items: center; gap: 6px; width: auto; padding: 0 12px 0 10px; font-size: var(--t-small, 0.875rem); text-decoration: none; transition: border-color var(--m-out, 0.2s) var(--m-ease, ease), color var(--m-out, 0.2s) var(--m-ease, ease); }
+.footer__legal .socials a:hover { color: var(--accent); }
+/* phones: the named profiles take a row of their own, so the rows around them close up and the closing stays one screen */
+@media (max-width: 639px) { .closing__links { row-gap: var(--s-4); } .closing__links > .footer__legal { padding-top: var(--s-4); gap: var(--s-2) var(--s-6); } }
 
 /* the tag filter over a list: a segmented control, one segment a tag, the pressed one filled. It is as wide as its
    segments, and on a phone it runs the container's width. Filtered-out items leave the screen only, so
