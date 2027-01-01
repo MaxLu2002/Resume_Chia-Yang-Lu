@@ -360,9 +360,16 @@
     <div class="closing__cta close--type">
       <div class="section-head">
         <h2 id="close-h" data-i18n="closeH">聯絡呂嘉洋</h2>
-        <p data-i18n="closeText">職缺、合作或技術上的問題，都可以在 LinkedIn 傳訊息給我。</p>
+        <p data-i18n="closeText">職缺、合作或技術上的問題，都可以在 LinkedIn 傳訊息給我，或直接寄信。</p>
       </div>
       <a class="btn btn--primary btn--xl btn--wide" href="https://www.linkedin.com/in/max-lu-192b942b0" target="_blank" rel="noopener"><span data-i18n="cta">在 LinkedIn 聯絡我</span><svg class="m-arrow" viewBox="0 0 12 12" aria-hidden="true"><path class="m-arrow__stem" d="M1 6h8"/><path class="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5"/></svg></a>
+      <!-- the second way to reach Max: the address as a mail link, and a button that copies it (contact.js) -->
+      <p class="contact-mail">
+        <span class="contact-mail__label" data-i18n="mailLabel">Email</span>
+        <a class="contact-mail__link" href="mailto:chiayang.lu@gmail.com">chiayang.lu@gmail.com</a>
+        <button type="button" class="contact-mail__copy" data-copy="chiayang.lu@gmail.com" data-copied="已複製" data-failed="請手動複製" data-i18n="mailCopy" data-i18n-attr="data-copied:mailCopied,data-failed:mailFailed">複製</button>
+        <span class="contact-mail__status" role="status" aria-live="polite"></span>
+      </p>
     </div>
     <div class="closing__links">
       <div class="grid">
@@ -394,6 +401,7 @@
 <script src="assets/js/projects.js"></script>
 <script src="assets/js/filter.js"></script>
 <script src="assets/js/about.js"></script>
+<script src="assets/js/contact.js"></script>
 <script type="module" src="assets/system.js"></script>
 <script type="module" src="assets/motion/motion.js"></script>
 <script type="module" src="assets/layout/layout.js"></script>
